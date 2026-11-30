@@ -69,14 +69,14 @@
 
 - [x] `<title>`：`Tolerance Stack-Up Calculator — Worst Case, RSS & Monte Carlo | StackLab`
 - [x] meta description ≤ 160 字符，含 "free" "no signup"
-- [x] canonical / og:url / og:image → 由 `%VITE_SITE_URL%` 注入 `index.html`，部署前改 `.env` 即可（check:site 会拦占位符）
+- [x] canonical / og:url / og:image → 由 `%VITE_SITE_URL%` 注入 `index.html`，`.env` 已设为 `https://wenguoxing.github.io/stacklab`（check:site 会拦占位符）
 - [x] OG / Twitter 卡片图（1200×630）→ `public/og.png`
 - [x] `SoftwareApplication` schema（`index.html` 已有）
 - [ ] 补充 `FAQPage` schema，对应 `Content.tsx` 里的 FAQ
 - [ ] H1 只有一个；H2 按方法分节；每节都有可复算的数字
 - [ ] 内链：每篇 guide → `/`；`/` → 相关 guide
 - [ ] 所有图片有 alt；直方图 SVG 有 `role="img"` + `aria-label`
-- [ ] 移动端 Lighthouse ≥ 90（纯静态 + ~87 KB gzip JS 应该没问题，上线前实测）
+- [ ] 移动端 Lighthouse ≥ 90（纯静态 + 87 KB gzip JS / 5 KB gzip CSS，已上线，待实测）
 - [x] `robots.txt` / `sitemap.xml` 构建时由 `vite.config.ts` 按 `VITE_SITE_URL` 生成
 - [x] `/privacy`（静态页 `public/privacy/index.html`）明确写出：无 Cookie、无第三方 analytics、无账号、匿名事件计数说明——这是差异化文案，不只是合规
 

@@ -28,8 +28,8 @@
 ## 3. W1–W2：打磨与上线清单
 
 - [x] ~~定域名~~ → 决策 8-4：先用 GitHub Pages 子域名 `user.github.io/stacklab/`，有收入后再买
-- [x] 新建 GitHub 公开仓库 [`wenguoxing/stacklab`](https://github.com/wenguoxing/stacklab)，默认分支 `main`，已推送
-- [x] 仓库 Settings → Pages → Source = **GitHub Actions**（API `build_type=workflow`；`.github/workflows/deploy.yml`：test → build → check:site → deploy）
+- [x] 新建 GitHub 仓库 [`wenguoxing/stacklab`](https://github.com/wenguoxing/stacklab)（创建时 private → 2026-11-30 改为 public，GitHub Free 的 Pages 要求公开），默认分支 `main`，已推送
+- [x] 仓库 Settings → Pages → Source = **GitHub Actions**（API `build_type=workflow`；`.github/workflows/deploy.yml`：test → build → check:site → deploy）；2026-11-30 API 返回 201，首个全绿部署 run #2
 - [x] 替换占位符（2026-11-30）：`.env` 的 `VITE_SITE_URL=https://wenguoxing.github.io/stacklab`（驱动 canonical / OG / sitemap / robots / 水印链接）；联系邮箱 `wenguoxing@126.com`（`public/privacy/index.html` ×1、`public/terms/index.html` ×2、`src/lib/site.ts` 的 `SUPPORT_EMAIL`）；terms §10 governing-law TODO 保留（香港，公司注册后确认）
 - [x] `/privacy`（无 Cookie、无第三方 analytics、无账号、数据只在浏览器 localStorage、匿名计数说明）和 `/terms`（Free 水印 / Pro $49 / 14 天退款）
 - [x] OG 图 1200×630 → `public/og.png`
@@ -37,7 +37,7 @@
 - [ ] Firefox / Safari 手动 `Ctrl+P`：A4、不切断表格、签字栏在最后一页
 - [ ] Search Console + Bing Webmaster 验证，提交 `sitemap.xml`
 - [ ] 手机端走一遍：加行、改偏差、打印
-- [ ] 把 README 的"状态"改成上线日期
+- [x] 把 README 的“状态”改成上线日期（2026-11-30）
 
 ## 4. W3–W5：内容引擎
 

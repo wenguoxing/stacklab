@@ -5,7 +5,7 @@
 > 纯前端（React + TypeScript），**所有计算在浏览器里完成，数据不上传、无 Cookie、无第三方 analytics、无账号**。
 > Free 版报告带水印；**Pro（$49 买断）**去掉水印并在报告抬头加公司名 / 备注。
 
-状态：**MVP + Pro 已实现**（单元测试 64/64 ✅ · 构建 ✅ · Free/Pro 打印冒烟 19/19 ✅，提交 `85d5556`）。**尚未上线**：`npm run check:site` 会拦住占位 URL / 邮箱，部署前按第 4 节替换。
+状态：**已上线** 🟢 **https://wenguoxing.github.io/stacklab/**（2026-11-30，GitHub Pages via Actions）。MVP + Pro 已实现：单元测试 64/64 ✅ · `npm run build` ✅ · `npm run check:site` ✅ · Free/Pro 打印冒烟 19/19 ✅（提交 `85d5556`）；GitHub Actions 部署 run #2 build + deploy 全绿。Pro 在线结账会在 Paddle 沙箱 secrets 填入后的下一次构建自动开启，在此之前 “Buy Pro” 按钮是指向邮箱的链接（第 4 节第 5 条）。
 
 ---
 
@@ -56,8 +56,8 @@ npm run check:site   # 部署门禁：占位 URL / 邮箱、缺文件、空 cano
 
 ## 4. 部署（GitHub Pages via Actions，零成本；决策 8-4 暂不买域名）— 第 1–4 条已于 2026-11-30 完成
 
-1. ✅ **建仓库并推送**：公开仓库 [`wenguoxing/stacklab`](https://github.com/wenguoxing/stacklab)（GitHub 免费版的 Pages 要求仓库公开；仓库里没有任何密钥），默认分支 `main`
-2. ✅ **打开 Pages**：Source = **GitHub Actions**（通过 API 设为 `build_type=workflow`；workflow 里 `configure-pages` 另带 `enablement: true` 兜底）
+1. ✅ **建仓库并推送**：公开仓库 [`wenguoxing/stacklab`](https://github.com/wenguoxing/stacklab)（GitHub 免费版的 Pages 要求仓库公开；仓库里没有任何密钥），默认分支 `main`。仓库创建时是 private，2026-11-30 通过 API 改为 public（切回 private 会让 Pages 下线）
+2. ✅ **打开 Pages**：Source = **GitHub Actions**（通过 API 设为 `build_type=workflow`；workflow 里 `configure-pages` 另带 `enablement: true` 兜底）。2026-11-30 `POST /pages` 返回 201，`has_pages=true`
 3. ✅ **流水线**（`.github/workflows/deploy.yml`，push `main` 或手动触发）：
    `npm ci` → `npm test` → `npm run build`（注入 Paddle / 计数的 secrets & variables）→ `npm run check:site`（严格模式，占位符直接失败）→ 发布到 **https://wenguoxing.github.io/stacklab/**
 4. ✅ **占位符已全部替换**（`check:site` 在 CI 里继续拦截）：
@@ -66,8 +66,9 @@ npm run check:site   # 部署门禁：占位 URL / 邮箱、缺文件、空 cano
    - `public/terms/index.html` §10 的 governing law 仍写香港，**公司注册地确定后再确认**（唯一保留的 TODO）。
 5. **仓库设置**：Settings → Secrets and variables → Actions
    - **Secrets**（待添加）：`PADDLE_CLIENT_TOKEN`、`PADDLE_PRICE_ID`（client token 本身是公开的，放 secrets 只是不想把账号信息放在公开仓库里）
-   - **Variables**：`VITE_PADDLE_ENV` 已设为 `sandbox`——正式收款前改成 `production`；`VITE_METRICS_ENDPOINT` 留空（Cloudflare Worker 地址；留空 = 什么都不发）
+   - **Variables**：`VITE_PADDLE_ENV` 已设为 `sandbox`（2026-11-30 通过 API 写入）——正式收款前改成 `production`；`VITE_METRICS_ENDPOINT` 留空（Cloudflare Worker 地址；留空 = 什么都不发）
 6. **以后买域名**：改 `.env` + Pages 的 Custom domain，代码不用动（`vite.config.ts` 的 `base: './'` 对两种部署都成立）。
+7. **国内网络推拉 GitHub**：全局 `http.sslBackend=schannel` 时 github.com 的 TLS 握手经常被重置（push 卡住或 `RPC failed`），`api.github.com` 不受影响。本仓库已设 `git config http.sslBackend openssl`（仓库级）；其他仓库要一样处理就 `git config --global http.sslBackend openssl`。
 ## 5. 商业模式（已决定，2026-11-30）
 
 | | Free | Pro |
@@ -118,7 +119,7 @@ npm run check:site   # 部署门禁：占位 URL / 邮箱、缺文件、空 cano
 ## 9. 项目结构
 
 ```
-.env                        构建期配置（已提交，只有占位符；VITE_* 都会进浏览器包）
+.env                        构建期配置（已提交；VITE_SITE_URL 已是正式地址，Paddle 三项留空、由 CI Secrets/Variables 注入；VITE_* 都会进浏览器包）
 .gitattributes              * text=auto eol=lf
 .github/workflows/deploy.yml   GitHub Pages 流水线（第 4 节）
 index.html                  唯一 HTML：title / meta / canonical / OG / JSON-LD，URL 用 %VITE_SITE_URL% 注入
