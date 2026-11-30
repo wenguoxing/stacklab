@@ -18,6 +18,7 @@ export function Nav() {
           <a href="#method">Method</a>
           <a href="#examples">Examples</a>
           <a href="#faq">FAQ</a>
+          <a href="#pro" className="nav-pro">Pro</a>
           <span className="pill">
             <span className="pill-dot" aria-hidden="true" />
             Runs locally

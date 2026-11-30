@@ -24,7 +24,7 @@ const EXAMPLES: Example[] = PRESETS.map((p) => {
 const FAQ: ReadonlyArray<readonly [string, string]> = [
   [
     'Does my data leave my browser?',
-    'No. StackLab is a static page: the stack-up, the Monte Carlo run and the PDF report are all computed locally. Your project is kept in your browser’s localStorage and only leaves the machine when you click Export JSON. There are no cookies, no analytics and no account.',
+    'No. StackLab is a static page: the stack-up, the Monte Carlo run and the PDF report are all computed locally. Your project is kept in your browser’s localStorage and only leaves the machine when you click Export JSON. There are no cookies, no third-party analytics and no account — the only thing ever sent is an anonymous event name (for example “print” or “pro_checkout”), never any project data.',
   ],
   [
     'Worst case or RSS — which one should I report?',
@@ -60,11 +60,15 @@ const FAQ: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     'How do I get a PDF report?',
-    'Click Print / PDF. A print-only report opens in your browser’s print dialog — choose “Save as PDF”. It contains the contributor table, results by method, capability, the Monte Carlo histogram and sign-off lines. Use the browser’s print settings to add a company header or footer.',
+    'Click Print / PDF. A print-only report opens in your browser’s print dialog — choose “Save as PDF”. It contains the contributor table, results by method, capability, the Monte Carlo histogram and sign-off lines. Free reports carry a light watermark; Pro ($49, one-time) removes it and adds your company name and report notes to the header.',
   ],
   [
     'Is it really free? What is the catch?',
-    'Yes, for now. StackLab is in open beta. A paid tier for teams (shared templates, API, batch CSV) may come later; the calculator itself stays free and your data stays yours.',
+    'The calculator is free, no account and no time limit. StackLab Pro is $49 once — per engineer, no subscription — and removes the watermark from reports while adding your company name and notes. That is the whole business model: no ads, no data selling, no team tier pushed on you.',
+  ],
+  [
+    'How does the Pro licence work?',
+    'Your activation key is stored only in your browser (localStorage) — there is no account and no server-side check. Enter the same key on any other machine to restore Pro. We rely on an honour system: one licence per engineer, please. Lost your key? Forward your Paddle receipt and we will re-issue it.',
   ],
   [
     'Is there an API or a Python library?',

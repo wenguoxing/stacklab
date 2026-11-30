@@ -21,7 +21,7 @@ export function Hero() {
           </a>
         </div>
         <p className="hero-note">
-          <strong>Privacy:</strong> everything runs in your browser. No account, no cookies, no analytics —
+          <strong>Privacy:</strong> everything runs in your browser. No account, no cookies, no third-party analytics —
           your dimensions never leave this page.
         </p>
         <div className="speclist">
@@ -39,7 +39,7 @@ export function Hero() {
           </div>
           <div>
             <span className="speclist-k">Reports</span>
-            <span className="speclist-v">Print-to-PDF · JSON import / export</span>
+            <span className="speclist-v">Print-to-PDF · Clean reports with Pro</span>
           </div>
         </div>
       </div>

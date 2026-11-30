@@ -17,6 +17,7 @@ interface CalculatorProps {
   importFile(file: File): void;
   exportJson(): void;
   print(): void;
+  pro: boolean;
 }
 
 const UNIT_LABEL: Record<Unit, string> = { mm: 'mm', in: 'in', um: 'µm' };
@@ -43,6 +44,7 @@ export function Calculator({
   importFile,
   exportJson,
   print,
+  pro,
 }: CalculatorProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const { components: rows, spec, mc } = state;
@@ -248,6 +250,29 @@ export function Calculator({
               <span className="add-hint">
                 {n} / {MAX_COMPONENTS} contributors · CSV import coming soon
               </span>
+            </div>
+
+            <div className="report-settings">
+              <span className="report-settings-title">Report</span>
+              <label className="field field-company">
+                <span>Company</span>
+                <input
+                  aria-label="Report company"
+                  placeholder="Company / plant"
+                  value={state.company ?? ''}
+                  onChange={(e) => update({ company: e.target.value })}
+                />
+              </label>
+              <label className="field field-notes">
+                <span>Notes</span>
+                <input
+                  aria-label="Report notes"
+                  placeholder="Report number, revision, part…"
+                  value={state.notes ?? ''}
+                  onChange={(e) => update({ notes: e.target.value })}
+                />
+              </label>
+              {!pro && <span className="add-hint">Company & notes appear on Pro reports only</span>}
             </div>
 
             <div className="toolbar">

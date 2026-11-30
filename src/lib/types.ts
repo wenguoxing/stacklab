@@ -104,4 +104,7 @@ export interface ProjectState {
   components: ComponentRow[];
   spec: SpecLimits;
   mc: McOptions;
+  /** Report header fields — shown on Pro reports only. */
+  company?: string;
+  notes?: string;
 }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — StackLab</title>
+    <meta name="description" content="StackLab privacy policy: your tolerance data never leaves your browser. No cookies, no third-party analytics, no account." />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../legal.css" />
+  </head>
+  <body>
+    <nav class="legal-nav">
+      <a class="legal-brand" href="../">
+        <svg viewBox="0 0 22 22" width="22" height="22" focusable="false" aria-hidden="true">
+          <rect x="4" y="4.5" width="14" height="3.2" rx="1" fill="#1d4ed8" />
+          <rect x="7" y="9.4" width="8" height="3.2" rx="1" fill="#9db9f7" />
+          <rect x="4" y="14.3" width="14" height="3.2" rx="1" fill="#1d4ed8" />
+        </svg>
+        StackLab
+      </a>
+      <a class="legal-back" href="../">← Back to StackLab</a>
+    </nav>
+
+    <main>
+      <p class="legal-meta">Last updated: 30 November 2026</p>
+      <h1>Privacy Policy</h1>
+
+      <div class="legal-summary">
+        <p><strong>The short version.</strong> StackLab is a static web page. Your stack-up is computed and stored in your own browser; there is no StackLab server that receives it. We set no cookies, run no third-party analytics and have no user accounts.</p>
+        <p>Only two things ever leave your browser: (1) an anonymous event name such as <code>print</code>, sent to our own usage counter, and (2) the Paddle checkout overlay when you choose to buy Pro. Both are described below.</p>
+      </div>
+
+      <h2>1. What stays in your browser</h2>
+      <p>Everything you type into the calculator is kept in your browser’s local storage (<code>localStorage</code>) so that it survives a page reload. StackLab uses exactly two keys:</p>
+      <ul>
+        <li><code>stacklab.project.v1</code> — your project: contributor rows, specification limits, Monte Carlo settings, project name, company and report notes.</li>
+        <li><code>stacklab.pro.v1</code> — only if you bought Pro: the Paddle transaction id, Paddle customer id, the email you gave Paddle, and the activation date. This is what your activation key is built from.</li>
+      </ul>
+      <p>This data never leaves your machine unless you deliberately click <em>Export JSON</em> (which saves a file) or print a report. Clearing your browser’s site data for stacklab removes both keys. We have no copy and cannot recover it.</p>
+
+      <h2>2. What we do not do</h2>
+      <ul>
+        <li>No cookies of any kind (session, persistent, functional or advertising).</li>
+        <li>No third-party analytics or error reporting — no Google Analytics, Hotjar, Mixpanel, Sentry, Segment or similar.</li>
+        <li>No user accounts, sign-up, email list or login.</li>
+        <li>No server-side storage of projects. The site is a set of static files; there is no application server.</li>
+        <li>No tracking pixels, fingerprinting or cross-site identifiers.</li>
+      </ul>
+
+      <h2>3. Anonymous usage counter</h2>
+      <p>To know whether anyone actually uses the tool, the page sends a single event name — for example <code>print</code> or <code>pro_click</code> — to an endpoint we operate, the first time such an action happens. The payload is the event name only: no project data, no dimensions, no identifiers, no referrer, no user agent is read by us.</p>
+      <p>For transparency: like any HTTP request, the call necessarily transits our hosting provider with your IP address at the transport level. We do not read, log, store or aggregate IP addresses; the counter only increments a number per event name. If the counter is not configured in a build, nothing is sent at all.</p>
+
+      <h2>4. Buying Pro (Paddle)</h2>
+      <p>When you click <em>Buy Pro</em>, the page loads the Paddle checkout script from <code>cdn.paddle.com</code>. Paddle is an independent third party and acts as the <strong>merchant of record</strong>: it processes your payment and receives your card details, billing address and email address. <strong>We never see your card data.</strong> Paddle’s handling of your personal data is governed by its own <a href="https://www.paddle.com/legal/privacy" rel="noopener">privacy policy</a> and <a href="https://www.paddle.com/legal/terms" rel="noopener">terms</a>. The Paddle checkout overlay may set its own cookies; that is outside our control.</p>
+      <p>After a successful payment, Paddle’s JavaScript hands three values back to this page in your browser: the <strong>transaction id</strong>, the <strong>customer id</strong> and the <strong>email address</strong> you entered. These are stored only in your browser’s <code>localStorage</code> (see section 1) to generate your activation key. At the time of writing we do not operate a server-side licence registry, so these values are not sent to us by StackLab; Paddle itself keeps the transaction record as required by law. If we add server-side licence verification in the future, this page will be updated first.</p>
+
+      <h2>5. Hosting and processors</h2>
+      <ul>
+        <li><strong>GitHub Pages</strong> (GitHub, Inc.) serves the static files of this site. Like any web host, GitHub processes standard request logs (IP address, user agent, request path) for security and operations. See GitHub’s <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">privacy statement</a>.</li>
+        <li><strong>Cloudflare</strong> runs the optional anonymous counter described in section 3. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>.</li>
+        <li><strong>Paddle</strong> processes payments as merchant of record (section 4).</li>
+      </ul>
+
+      <h2>6. Your choices</h2>
+      <ul>
+        <li>Delete your project and licence at any time by clearing this site’s data in your browser, or by using <em>Deactivate</em> on the Pro panel (removes the licence key only).</li>
+        <li>Do not want the checkout script loaded? Simply never click <em>Buy Pro</em> — the Paddle script is not loaded until you do.</li>
+        <li>Do not want the usage counter? Block it with a content-blocking extension, or get in touch and we will tell you the exact hostname to block. An opt-out toggle is on our list.</li>
+        <li>Under the GDPR, UK GDPR, CCPA and similar laws you may have rights to access, correct or delete personal data. Because we store none of your project data, the only personal data we could conceivably hold is a support email you send us — write to the address below and we will delete it.</li>
+      </ul>
+
+      <h2>7. Children</h2>
+      <p>StackLab is a professional engineering tool and is not directed at children under 16. We do not knowingly collect any data from children.</p>
+
+      <h2>8. Changes to this policy</h2>
+      <p>If we change what leaves your browser, we will update this page and the “Last updated” date above before the change goes live. Material changes will also be announced on the StackLab home page.</p>
+
+      <h2>9. Contact</h2>
+      <p>Questions about this policy: <a href="mailto:support@example.com">support@example.com</a>.</p>
+
+      <div class="legal-footer">
+        <nav aria-label="Legal">
+          <a href="../privacy/">Privacy</a>
+          <a href="../terms/">Terms</a>
+          <a href="../#pro">Pro</a>
+          <a href="../">StackLab</a>
+        </nav>
+        <p>© 2026 StackLab · No cookies · No third-party analytics · No account</p>
+      </div>
+    </main>
+  </body>
+</html>

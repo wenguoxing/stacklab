@@ -98,5 +98,7 @@ export function instantiatePreset(p: PresetDef): ProjectState {
     components: p.rows.map((r, i) => ({ ...r, id: makeId(i) })),
     spec: { ...p.spec },
     mc: { ...p.mc },
+    company: '',
+    notes: '',
   };
 }

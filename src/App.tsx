@@ -3,7 +3,11 @@ import { Calculator } from './components/Calculator';
 import { Content } from './components/Content';
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
+import { ProPanel } from './components/ProPanel';
 import { Report } from './components/Report';
+import { track } from './lib/metrics';
+import { activatePro, deactivatePro, getPro, type ProLicense } from './lib/pro';
+import { asset } from './lib/site';
 import { slug } from './lib/format';
 import { analyze, MAX_COMPONENTS } from './lib/math';
 import { instantiatePreset, newComponentRow, PRESETS, presetById } from './lib/presets';
@@ -18,6 +22,8 @@ function blankProject(unit: ProjectState['unit']): ProjectState {
     components: [newComponentRow(1)],
     spec: { lsl: '', usl: '' },
     mc: { samples: '50000', seed: '42' },
+    company: '',
+    notes: '',
   };
 }
 
@@ -29,6 +35,8 @@ export default function App() {
       return instantiatePreset(PRESETS[0]);
     }
   });
+
+  const [pro, setPro] = useState<ProLicense | null>(getPro);
 
   /* Monte Carlo runs synchronously; deferring keeps typing in the table fluid
      while a large sample count is being simulated. */
@@ -71,14 +79,14 @@ export default function App() {
   const loadPreset = useCallback((id: string) => {
     const p = presetById(id);
     if (!p) return;
-    setState(instantiatePreset(p));
+    setState((s) => ({ ...instantiatePreset(p), company: s.company ?? '', notes: s.notes ?? '' }));
     window.setTimeout(() => document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth' }), 50);
   }, []);
 
   const reset = useCallback(() => {
     if (!window.confirm('Clear every contributor and start a blank stack?')) return;
     clearProject();
-    setState((s) => blankProject(s.unit));
+    setState((s) => ({ ...blankProject(s.unit), company: s.company ?? '', notes: s.notes ?? '' }));
   }, []);
 
   const importFile = useCallback((file: File) => {
@@ -101,7 +109,10 @@ export default function App() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, [state]);
 
-  const print = useCallback(() => window.print(), []);
+  const print = useCallback(() => {
+    track('print');
+    window.print();
+  }, []);
 
   return (
     <>
@@ -123,16 +134,33 @@ export default function App() {
           importFile={importFile}
           exportJson={exportJson}
           print={print}
+          pro={!!pro}
+        />
+        <ProPanel
+          pro={pro}
+          onActivated={(l) => {
+            activatePro(l);
+            setPro(l);
+          }}
+          onDeactivated={() => {
+            deactivatePro();
+            setPro(null);
+          }}
         />
         <Content onLoadPreset={loadPreset} />
       </main>
       <footer className="footer">
         <div className="wrap footer-inner">
           <span>© 2026 StackLab</span>
-          <span>No cookies · No analytics · No account</span>
+          <nav className="footer-links" aria-label="Legal">
+            <a href={asset('privacy/')}>Privacy</a>
+            <a href={asset('terms/')}>Terms</a>
+            <a href="#pro">Pro</a>
+          </nav>
+          <span>No cookies · No third-party analytics · No account</span>
         </div>
       </footer>
-      <Report state={deferred} analysis={analysis} />
+      <Report state={deferred} analysis={analysis} pro={!!pro} />
     </>
   );
 }

@@ -67,6 +67,8 @@ export function parseProject(raw: string): ProjectState {
     components,
     spec: { lsl: str(spec.lsl), usl: str(spec.usl) },
     mc: { samples: str(mc.samples, '50000'), seed: str(mc.seed, '42') },
+    company: str(o.company),
+    notes: str(o.notes),
   };
 }
 

@@ -2,11 +2,14 @@ import { Histogram } from './Histogram';
 import { fmt, fmtInt, fmtPpm, fmtRange, fmtSigned } from '../lib/format';
 import { DIST_LABEL, gradeLabel } from '../lib/labels';
 import { resolveMcOptions } from '../lib/math';
+import { SITE_URL } from '../lib/site';
 import type { Analysis, ProjectState } from '../lib/types';
 
 interface ReportProps {
   state: ProjectState;
   analysis: Analysis;
+  /** Pro licence active → no watermark, company + notes shown. */
+  pro: boolean;
 }
 
 /**
@@ -14,9 +17,11 @@ interface ReportProps {
  * by the `@media print` block, so "Print / PDF" produces a clean, signable
  * engineering report instead of the marketing page.
  */
-export function Report({ state, analysis }: ReportProps) {
+export function Report({ state, analysis, pro }: ReportProps) {
   const { valid, invalidCount, nominal, worst, rss, mc, spec, capability: cap, decimals: d } = analysis;
   const { unit } = state;
+  const company = state.company?.trim() ?? '';
+  const notes = state.notes?.trim() ?? '';
   const dd = d + 1;
   const mcOpt = resolveMcOptions(state.mc);
   const today = new Date().toISOString().slice(0, 10);
@@ -25,21 +30,37 @@ export function Report({ state, analysis }: ReportProps) {
 
   return (
     <div className="report">
+      {!pro && (
+        <div className="watermark" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span key={i}>STACKLAB · FREE REPORT</span>
+          ))}
+        </div>
+      )}
       <div className="report-head">
         <div>
           <div className="report-title">Tolerance Stack-Up Report</div>
           <div className="report-sub">
             {state.name.trim() || 'Untitled stack'} · {unit}
           </div>
+          {pro && company && <div className="report-company">{company}</div>}
         </div>
         <div className="report-meta">
           <div>Date {today}</div>
           <div>
             Monte Carlo n = {fmtInt(mcOpt.samples)}, seed {mcOpt.seed}
           </div>
-          <div>Generated with StackLab</div>
+          {pro ? (
+            <div>Generated with StackLab Pro</div>
+          ) : (
+            <div>
+              Generated with StackLab (free) · Remove the watermark: {SITE_URL}/#pro
+            </div>
+          )}
         </div>
       </div>
+
+      {pro && notes && <p className="report-notes">{notes}</p>}
 
       {valid.length === 0 ? (
         <p>No valid contributors — nothing to report.</p>

@@ -45,6 +45,7 @@
   color: var(--ink-2);
 }
 .nav-links a { color: inherit; }
+.nav-links .nav-pro { color: var(--accent); font-weight: 600; }
 .nav-links a:hover { color: var(--ink); text-decoration: none; }
 .pill {
   display: inline-flex;
@@ -832,12 +833,35 @@
    Print report
    ──────────────────────────────────────────────────────────────── */
 .report { display: none; }
+.watermark { display: none; }
 
 @media print {
   @page { margin: 16mm 14mm; size: A4; }
   body { background: #fff !important; font-size: 10.5pt; }
   .nav, .hero, .section, .footer, .no-print, .skip { display: none !important; }
-  .report { display: block !important; }
+  .report { display: block !important; position: relative; }
+  /* Free-tier watermark: fixed → repeats on every printed page, sits under the content. */
+  .watermark {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    place-items: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .watermark span {
+    font-family: var(--mono);
+    font-size: 11pt;
+    letter-spacing: 0.12em;
+    color: rgba(0, 0, 0, 0.09);
+    transform: rotate(-28deg);
+    white-space: nowrap;
+  }
+  .report > *:not(.watermark) { position: relative; z-index: 1; }
+  .report-company { font-size: 9pt; font-weight: 600; margin-top: 2pt; }
+  .report-notes { font-size: 9pt; color: #333; margin: 6pt 0 0; white-space: pre-wrap; }
   .report-head {
     display: flex;
     justify-content: space-between;
@@ -878,5 +902,111 @@
 .cap-cell .chip { margin-top: 4px; }
 .example-card .example-blurb { font-size: 13.5px; color: var(--ink-2); margin: -6px 0 12px; line-height: 1.5; }
 .example-card .btn { margin-top: 12px; }
-#calculator, #method, #examples, #faq, #top { scroll-margin-top: 64px; }
+#calculator, #method, #examples, #faq, #pro, #top { scroll-margin-top: 64px; }
 @media print { .report .hist-wrap { max-width: 130mm; padding: 6pt 0 0; border-top: 0; } }
+
+/* ────────────────────────────────────────────────────────────────
+   Pro tier + report settings
+   ──────────────────────────────────────────────────────────────── */
+.report-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--rule);
+  background: #fcfcfa;
+}
+.report-settings-title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  margin-right: 2px;
+}
+.field-company input { min-width: 150px; }
+.field-notes input { min-width: 220px; }
+
+.pro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .pro-grid { grid-template-columns: 1fr; }
+}
+.pro-amount {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+.pro-price {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-top: 6px;
+}
+.pro-offer h3 { margin: 18px 0 6px; font-size: 17px; }
+.pro-offer > p { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin: 0; }
+.pro-features {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.pro-features li { position: relative; padding-left: 22px; }
+.pro-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--good);
+  font-weight: 700;
+}
+.pro-panel .panel-body { padding: 14px; }
+.pro-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.pro-status strong { color: var(--ink); font-weight: 600; }
+.pro-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pro-key-row { display: flex; gap: 8px; margin-top: 12px; }
+.pro-key-row input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  background: var(--sunken);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-sm);
+}
+.pro-key-row input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.pro-restore { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.pro-restore label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.pro-hint { font-size: 12px; color: var(--ink-3); margin-top: 8px; line-height: 1.5; }
+.pro-error { color: var(--bad); font-size: 13px; margin-top: 10px; }
+.pro-ok { color: var(--good); font-size: 13px; margin-top: 10px; }
+.pro-dev { margin-top: 12px; }
+.footer-links { display: flex; gap: 14px; }
