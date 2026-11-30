@@ -9,7 +9,7 @@
 
 | 阶段 | 周 | 主题 | 产出 | 工时 | 状态（2026-11-30） |
 |---|---|---|---|---|---|
-| A | W1–W2 | 打磨 + 上线 | 域名、隐私页、三浏览器打印、Search Console | 42 h | 隐私 / 条款 / OG / 部署 workflow ✅；待：替换占位符、推 GitHub、Firefox / Safari 打印、GSC |
+| A | W1–W2 | 打磨 + 上线 | 域名、隐私页、三浏览器打印、Search Console | 42 h | 隐私 / 条款 / OG / 占位符 / GitHub 公开仓库 / Pages 上线 ✅（2026-11-30）；待：Firefox / Safari 打印、GSC、手机端走查 |
 | B | W3–W5 | 内容引擎 | 3 篇主文 + 6 条短帖、OG 图、内链 | 63 h | 未开始 |
 | C | W6–W8 | Pro + 支付 | 无水印 PDF、Paddle 沙箱 → 正式、定价页 | 63 h | 代码完成（水印、Pro 面板、Paddle 结账、条款）；待：Paddle 沙箱账号 / 价格 / secrets、正式切换 |
 | D | W9–W12 | 分发 + 评估 | 3 篇主文、Show HN、YouTube、W10 go/no-go | 84 h | 未开始 |
@@ -28,9 +28,9 @@
 ## 3. W1–W2：打磨与上线清单
 
 - [x] ~~定域名~~ → 决策 8-4：先用 GitHub Pages 子域名 `user.github.io/stacklab/`，有收入后再买
-- [ ] 新建 GitHub 公开仓库 `stacklab`，`git remote add origin … && git push -u origin main`
-- [ ] 仓库 Settings → Pages → Source = **GitHub Actions**（`.github/workflows/deploy.yml` 已写好：test → build → check:site → deploy）
-- [ ] 替换占位符：`.env` 的 `VITE_SITE_URL`（驱动 canonical / OG / sitemap / robots / 水印链接）；`public/privacy/index.html` 里 `support@example.com` ×1、`public/terms/index.html` ×2；terms §10 governing-law `TODO(operator)`（香港，公司注册后确认）
+- [x] 新建 GitHub 公开仓库 [`wenguoxing/stacklab`](https://github.com/wenguoxing/stacklab)，默认分支 `main`，已推送
+- [x] 仓库 Settings → Pages → Source = **GitHub Actions**（API `build_type=workflow`；`.github/workflows/deploy.yml`：test → build → check:site → deploy）
+- [x] 替换占位符（2026-11-30）：`.env` 的 `VITE_SITE_URL=https://wenguoxing.github.io/stacklab`（驱动 canonical / OG / sitemap / robots / 水印链接）；联系邮箱 `wenguoxing@126.com`（`public/privacy/index.html` ×1、`public/terms/index.html` ×2、`src/lib/site.ts` 的 `SUPPORT_EMAIL`）；terms §10 governing-law TODO 保留（香港，公司注册后确认）
 - [x] `/privacy`（无 Cookie、无第三方 analytics、无账号、数据只在浏览器 localStorage、匿名计数说明）和 `/terms`（Free 水印 / Pro $49 / 14 天退款）
 - [x] OG 图 1200×630 → `public/og.png`
 - [x] Edge 无头打印冒烟 19/19（Free 水印 / Pro 无水印 + 公司名）
@@ -61,9 +61,9 @@
 
 **支付路径（先轻后重）：**
 
-1. ☐ Paddle 沙箱：注册 → 建产品 "StackLab Pro" → 一次性价格 $49 → 拿 client token → 仓库 Secrets `PADDLE_CLIENT_TOKEN` / `PADDLE_PRICE_ID`，Variable `VITE_PADDLE_ENV=sandbox` → 测试卡跑通 → 页面拿到激活码 → 打印无水印
+1. ☐ Paddle 沙箱：注册 → 建产品 "StackLab Pro" → 一次性价格 $49 → 拿 client token → 仓库 Secrets `PADDLE_CLIENT_TOKEN` / `PADDLE_PRICE_ID`（Variable `VITE_PADDLE_ENV=sandbox` 已设好）→ 测试卡跑通 → 页面拿到激活码 → 打印无水印
 2. ✅ Paddle 审核需要的页面：ProPanel（定价、退款、荣誉制说明）、`/privacy`、`/terms`（含 14 天退款条款）
-3. ☐ 联系邮箱（两个法务页的 `support@example.com`）
+3. ✅ 联系邮箱 `wenguoxing@126.com`（隐私页、条款页、ProPanel 未配置 Paddle 时的邮件入口）
 4. ☐ Paddle 后台确认 14 天退款政策
 5. ☐ 切换正式环境：Variable `VITE_PADDLE_ENV=production` + live token / price → 跑 4 周再调价
 

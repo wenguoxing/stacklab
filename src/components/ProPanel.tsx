@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { track } from '../lib/metrics';
+import { SUPPORT_EMAIL } from '../lib/site';
 import { isPaddleConfigured, openCheckout } from '../lib/paddle';
 import { encodeActivationKey, parseActivationKey, today, type ProLicense } from '../lib/pro';
 
@@ -24,6 +25,7 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
   const [status, setStatus] = useState<Status | null>(null);
   const keyRef = useRef<HTMLInputElement>(null);
   const keyText = pro ? encodeActivationKey(pro) : '';
+  const paddleReady = isPaddleConfigured();
 
   const buy = () => {
     setStatus(null);
@@ -141,15 +143,33 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
               ) : (
                 <>
                   <div className="pro-actions">
-                    <button type="button" className="btn btn-primary" onClick={buy}>
-                      Buy Pro — $49
-                    </button>
+                    {paddleReady ? (
+                      <button type="button" className="btn btn-primary" onClick={buy}>
+                        Buy Pro — $49
+                      </button>
+                    ) : (
+                      <a
+                        className="btn btn-primary"
+                        href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('StackLab Pro purchase')}`}
+                        onClick={() => track('pro_click')}
+                      >
+                        Buy Pro — $49
+                      </a>
+                    )}
                   </div>
                   <p className="pro-hint">
-                    Secure checkout by Paddle. When the payment completes your activation key appears here — copy
-                    it and keep it.
+                    {paddleReady ? (
+                      <>
+                        Secure checkout by Paddle. When the payment completes your activation key appears here — copy
+                        it and keep it.
+                      </>
+                    ) : (
+                      <>
+                        Online checkout is being set up. Email {SUPPORT_EMAIL} and we will arrange payment and send
+                        your activation key.
+                      </>
+                    )}
                   </p>
-                  {!isPaddleConfigured() && <p className="pro-hint">Checkout is not configured yet in this build.</p>}
                   <div className="pro-restore">
                     <label htmlFor="pro-key">Already bought? Restore Pro</label>
                     <div className="pro-key-row">

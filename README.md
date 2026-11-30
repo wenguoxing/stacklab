@@ -54,22 +54,20 @@ npm run check:site   # 部署门禁：占位 URL / 邮箱、缺文件、空 cano
 - `check:site` 默认会拒绝 `YOUR-USERNAME` / `example.com`。只想本地看看构建结果时：`$env:ALLOW_PLACEHOLDER_URL='1'; npm run check:site`——**注意它会跳过全部占位符检查（URL 和邮箱都跳过），只限本地构建，CI 里永远不要设。**
 - 签发 / 补发 Pro 激活码：`node scripts/make-key.mjs <txn_id> [customer_id] [email] [--at YYYY-MM-DD]`；也可以 `node scripts/make-key.mjs - --at 2026-11-30` 从 stdin 读交易号。输出激活码 + 许可记录，和 `src/lib/pro.ts` 的解析字节兼容（有单测守住）。
 
-## 4. 部署（GitHub Pages via Actions，零成本；决策 8-4 暂不买域名）
+## 4. 部署（GitHub Pages via Actions，零成本；决策 8-4 暂不买域名）— 第 1–4 条已于 2026-11-30 完成
 
-1. **建仓库并推送**：在 GitHub 新建公开仓库 `stacklab`，然后
-   `git remote add origin https://github.com/<login>/stacklab.git && git push -u origin main`
-2. **打开 Pages**：仓库 Settings → Pages → Source 选 **GitHub Actions**（不要选 "Deploy from a branch"）。
-3. **流水线**（`.github/workflows/deploy.yml`，push `main` 或手动触发）：
-   `npm ci` → `npm test` → `npm run build`（注入 Paddle / 计数的 secrets & variables）→ `npm run check:site`（严格模式，占位符直接失败）→ 发布到 `https://<login>.github.io/stacklab/`。
-4. **首次部署前必改**（`check:site` 会拦，但提前改省一次失败的 Actions）：
-   - `.env` 的 `VITE_SITE_URL=https://<login>.github.io/stacklab`——它驱动 canonical / og:url / og:image / sitemap / robots / 水印里的升级链接。故意放在 `.env` 而不是 CI variable：空的 CI variable 会让 canonical 变成 `https:///`。
-   - `public/privacy/index.html` 里 `support@example.com` ×1，`public/terms/index.html` ×2 → 你的联系邮箱。
-   - `public/terms/index.html` §10 的 `TODO(operator)`： governing law 目前写香港，公司注册地确定后再确认。
+1. ✅ **建仓库并推送**：公开仓库 [`wenguoxing/stacklab`](https://github.com/wenguoxing/stacklab)（GitHub 免费版的 Pages 要求仓库公开；仓库里没有任何密钥），默认分支 `main`
+2. ✅ **打开 Pages**：Source = **GitHub Actions**（通过 API 设为 `build_type=workflow`；workflow 里 `configure-pages` 另带 `enablement: true` 兜底）
+3. ✅ **流水线**（`.github/workflows/deploy.yml`，push `main` 或手动触发）：
+   `npm ci` → `npm test` → `npm run build`（注入 Paddle / 计数的 secrets & variables）→ `npm run check:site`（严格模式，占位符直接失败）→ 发布到 **https://wenguoxing.github.io/stacklab/**
+4. ✅ **占位符已全部替换**（`check:site` 在 CI 里继续拦截）：
+   - `.env` 的 `VITE_SITE_URL=https://wenguoxing.github.io/stacklab`——它驱动 canonical / og:url / og:image / sitemap / robots / 水印里的升级链接。故意放在 `.env` 而不是 CI variable：空的 CI variable 会让 canonical 变成 `https:///`。
+   - 联系邮箱 `wenguoxing@126.com`：`public/privacy/index.html` ×1、`public/terms/index.html` ×2、`src/lib/site.ts` 的 `SUPPORT_EMAIL`（ProPanel 在 Paddle 未配置时显示邮件入口）。
+   - `public/terms/index.html` §10 的 governing law 仍写香港，**公司注册地确定后再确认**（唯一保留的 TODO）。
 5. **仓库设置**：Settings → Secrets and variables → Actions
-   - **Secrets**：`PADDLE_CLIENT_TOKEN`、`PADDLE_PRICE_ID`（client token 本身是公开的，放 secrets 只是不想把账号信息放在公开仓库里）
-   - **Variables**：`VITE_PADDLE_ENV`（`sandbox` 或 `production`）、`VITE_METRICS_ENDPOINT`（Cloudflare Worker 地址；留空 = 什么都不发）
+   - **Secrets**（待添加）：`PADDLE_CLIENT_TOKEN`、`PADDLE_PRICE_ID`（client token 本身是公开的，放 secrets 只是不想把账号信息放在公开仓库里）
+   - **Variables**：`VITE_PADDLE_ENV` 已设为 `sandbox`——正式收款前改成 `production`；`VITE_METRICS_ENDPOINT` 留空（Cloudflare Worker 地址；留空 = 什么都不发）
 6. **以后买域名**：改 `.env` + Pages 的 Custom domain，代码不用动（`vite.config.ts` 的 `base: './'` 对两种部署都成立）。
-
 ## 5. 商业模式（已决定，2026-11-30）
 
 | | Free | Pro |
