@@ -69,16 +69,16 @@
 
 - [x] `<title>`：`Tolerance Stack-Up Calculator — Worst Case, RSS & Monte Carlo | StackLab`
 - [x] meta description ≤ 160 字符，含 "free" "no signup"
-- [ ] canonical → 上线后改成真实域名（目前 `index.html` 没写 canonical，`robots.txt` / `sitemap.xml` 是 example.com）
-- [ ] OG / Twitter 卡片图（1200×630，用直方图截图 + 标题）
+- [x] canonical / og:url / og:image → 由 `%VITE_SITE_URL%` 注入 `index.html`，部署前改 `.env` 即可（check:site 会拦占位符）
+- [x] OG / Twitter 卡片图（1200×630）→ `public/og.png`
 - [x] `SoftwareApplication` schema（`index.html` 已有）
 - [ ] 补充 `FAQPage` schema，对应 `Content.tsx` 里的 FAQ
 - [ ] H1 只有一个；H2 按方法分节；每节都有可复算的数字
 - [ ] 内链：每篇 guide → `/`；`/` → 相关 guide
 - [ ] 所有图片有 alt；直方图 SVG 有 `role="img"` + `aria-label`
-- [ ] 移动端 Lighthouse ≥ 90（纯静态 + ~83 KB gzip JS 应该没问题，上线前实测）
-- [ ] `robots.txt` / `sitemap.xml` 域名替换
-- [ ] 隐私页明确写出：无 Cookie、无 analytics 脚本、无账号——这是差异化文案，不只是合规
+- [ ] 移动端 Lighthouse ≥ 90（纯静态 + ~87 KB gzip JS 应该没问题，上线前实测）
+- [x] `robots.txt` / `sitemap.xml` 构建时由 `vite.config.ts` 按 `VITE_SITE_URL` 生成
+- [x] `/privacy`（静态页 `public/privacy/index.html`）明确写出：无 Cookie、无第三方 analytics、无账号、匿名事件计数说明——这是差异化文案，不只是合规
 
 ## 5. 分发渠道（没有人脉时的替代品）
 
@@ -96,15 +96,15 @@
 ## 6. 测量（不违背"无统计脚本"承诺）
 
 - **不用 GA，不加任何第三方 analytics 脚本**——页面上承诺了 "no tracking"，加 GA 就是自打嘴巴。
-- 用 **Cloudflare Web Analytics**（无 Cookie，服务端聚合）或 Cloudflare Pages 自带的请求统计。
+- GitHub Pages 没有访客统计；不打任何第三方脚本（Cloudflare Web Analytics 的 JS 也是第三方）。搜索表现看 Search Console。
 - 搜索表现：Search Console（展示、点击、平均排名、真实查询词）。
-- 转化代理指标：打印按钮点击（本地 localStorage 计数 + 可选的匿名 fetch 到自己的 Cloudflare Worker 计数端点）、Pro 页点击、`.stacklab.json` 导出次数。
+- 转化代理指标：四个匿名事件（`print` · `pro_click` · `pro_checkout` · `pro_activated`）已实现，走自建 Cloudflare Worker（`docs/METRICS.md` §5）；仓库 Variable `VITE_METRICS_ENDPOINT` 为空时什么都不发。
 - 每周一记一次到 `docs/METRICS.md`。
 
 ## 7. 上线前必做（对应 `ROADMAP.md` W1–W2）
 
-1. 定域名 → 替换 `index.html` canonical / OG、`public/robots.txt`、`public/sitemap.xml`
-2. 生成 OG 图，放到 `public/og.png`
+1. 改 `.env` 的 `VITE_SITE_URL`（canonical / OG / sitemap / robots / 水印链接都从它来）
+2. ☑ OG 图 `public/og.png`
 3. Search Console + Bing 验证域名
 4. 三浏览器打印测试（Chrome / Edge / Firefox），A4 分页不切断表格
 5. 隐私页、条款页上线（Paddle 审核会看）

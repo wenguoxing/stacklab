@@ -159,8 +159,8 @@ Bore Ø25.000 +0.021/0（sense +1，Cp 1.33）；Shaft Ø24.980 0/−0.021（sen
 ## 8. 如何验证
 
 ```powershell
-npm test          # 30 个用例
-npm run build     # tsc --noEmit + vite build
+npm test          # 64 个用例（math.test.ts 30 个；其余为 storage / pro / paddle / metrics）
+npm run build     # tsc --noEmit（两份 tsconfig：浏览器应用 + 测试/脚本）+ vite build
 ```
 
 | 测试组 | 覆盖点 |

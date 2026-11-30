@@ -1,0 +1,12 @@
+# StackLab anonymous event counter — see docs/METRICS.md §5.
+# Deploy (run inside workers/counter/):
+#   npx wrangler login && npx wrangler deploy
+# The KV namespace must be created once first:
+#   npx wrangler kv namespace create COUNTER     -> paste the printed id below
+name = "stacklab-counter"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "COUNTER"
+id = "<PASTE_KV_NAMESPACE_ID_HERE>"

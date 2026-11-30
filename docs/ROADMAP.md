@@ -2,15 +2,17 @@
 
 > 前提：这是副业，不是融资项目。目标不是"做大"，是 **12 周内验证能不能稳定月入 $200–$1,000**；验证不了就切到第 12 节的备选路径，不恋战。
 > 所有费率、价格、搜索量都是**估算**；标了"待核实"的要自己查。
+>
+> **2026-11-30 更新**：部署平台原计划 Cloudflare Pages，决策 8-4 改为 **GitHub Pages（Actions）**；Cloudflare 只保留 Worker + KV 做匿名事件计数（`docs/METRICS.md` §5）。Pro 与支付的代码已经完成（提交 `85d5556`），阶段 C 剩下的是账号、沙箱验证和正式切换。
 
 ## 1. 总览
 
-| 阶段 | 周 | 主题 | 产出 | 工时 |
-|---|---|---|---|---|
-| A | W1–W2 | 打磨 + 上线 | 域名、隐私页、三浏览器打印、Search Console | 42 h |
-| B | W3–W5 | 内容引擎 | 3 篇主文 + 6 条短帖、OG 图、内链 | 63 h |
-| C | W6–W8 | Pro + 支付 | 无水印 PDF、Paddle 沙箱 → 正式、定价页 | 63 h |
-| D | W9–W12 | 分发 + 评估 | 3 篇主文、Show HN、YouTube、W10 go/no-go | 84 h |
+| 阶段 | 周 | 主题 | 产出 | 工时 | 状态（2026-11-30） |
+|---|---|---|---|---|---|
+| A | W1–W2 | 打磨 + 上线 | 域名、隐私页、三浏览器打印、Search Console | 42 h | 隐私 / 条款 / OG / 部署 workflow ✅；待：替换占位符、推 GitHub、Firefox / Safari 打印、GSC |
+| B | W3–W5 | 内容引擎 | 3 篇主文 + 6 条短帖、OG 图、内链 | 63 h | 未开始 |
+| C | W6–W8 | Pro + 支付 | 无水印 PDF、Paddle 沙箱 → 正式、定价页 | 63 h | 代码完成（水印、Pro 面板、Paddle 结账、条款）；待：Paddle 沙箱账号 / 价格 / secrets、正式切换 |
+| D | W9–W12 | 分发 + 评估 | 3 篇主文、Show HN、YouTube、W10 go/no-go | 84 h | 未开始 |
 
 ## 2. 每周 21 小时怎么分
 
@@ -25,13 +27,15 @@
 
 ## 3. W1–W2：打磨与上线清单
 
-- [ ] 定域名（候选 `stacklab.app` / `tolerancestack.com` / `stackcalc.io`），查可用性与价格（.app / .io 约 $12–30/年，待核实）
-- [ ] 替换 `index.html` canonical / OG URL、`public/robots.txt`、`public/sitemap.xml` 里的 `example.com`
-- [ ] 写 `/privacy`（无 Cookie、无 analytics、无账号、数据只在浏览器 localStorage）和 `/terms`
-- [ ] 生成 OG 图 1200×630
-- [ ] Chrome / Edge / Firefox 三浏览器 `Ctrl+P` 测试：A4、不切断表格、签字栏在最后一页
-- [ ] Cloudflare Pages 部署 + 自定义域名 + Web Analytics
-- [ ] Search Console + Bing Webmaster 验证，提交 sitemap
+- [x] ~~定域名~~ → 决策 8-4：先用 GitHub Pages 子域名 `user.github.io/stacklab/`，有收入后再买
+- [ ] 新建 GitHub 公开仓库 `stacklab`，`git remote add origin … && git push -u origin main`
+- [ ] 仓库 Settings → Pages → Source = **GitHub Actions**（`.github/workflows/deploy.yml` 已写好：test → build → check:site → deploy）
+- [ ] 替换占位符：`.env` 的 `VITE_SITE_URL`（驱动 canonical / OG / sitemap / robots / 水印链接）；`public/privacy/index.html` 里 `support@example.com` ×1、`public/terms/index.html` ×2；terms §10 governing-law `TODO(operator)`（香港，公司注册后确认）
+- [x] `/privacy`（无 Cookie、无第三方 analytics、无账号、数据只在浏览器 localStorage、匿名计数说明）和 `/terms`（Free 水印 / Pro $49 / 14 天退款）
+- [x] OG 图 1200×630 → `public/og.png`
+- [x] Edge 无头打印冒烟 19/19（Free 水印 / Pro 无水印 + 公司名）
+- [ ] Firefox / Safari 手动 `Ctrl+P`：A4、不切断表格、签字栏在最后一页
+- [ ] Search Console + Bing Webmaster 验证，提交 `sitemap.xml`
 - [ ] 手机端走一遍：加行、改偏差、打印
 - [ ] 把 README 的"状态"改成上线日期
 
@@ -45,19 +49,23 @@
 
 每篇：1500–2500 词、1 个可复算算例、内链到 `/`、发布后发 2 条短帖。写完的判据是"一个刚入行的质量工程师能照着算出来"，不是"SEO 分数"。
 
-## 5. W6–W8：Pro 与支付
+## 5. W6–W8：Pro 与支付（代码已完成，待账号与上线）
 
 **Pro 功能（只做三件）：**
 
-1. 无水印 PDF + 公司 logo 上传 + 备注栏
-2. CSV 导入 / 导出贡献表
-3. 保存多个项目（先 localStorage 列表，不上云）
+1. ✅ 无水印 PDF + 公司名 + 备注栏（报告抬头）——logo 上传放 backlog
+2. ☐ CSV 导入 / 导出贡献表（backlog，看数据再做）
+3. ☐ 保存多个项目（backlog，不上云）
+4. ✅ 激活码（`src/lib/pro.ts`）+ 签发 / 补发工具 `scripts/make-key.mjs`
+5. ✅ Paddle 结账封装（`src/lib/paddle.ts`；未配置环境变量时按钮提示"暂不可用"，不会报错）
 
 **支付路径（先轻后重）：**
 
-1. W6：Paddle 沙箱接入（Merchant of Record，替你处理税务 / 发票，抽成约 5% + $0.5，待核实）
-2. W7：Paddle 审核需要的页面：定价页、隐私、条款、退款政策、联系邮箱
-3. W8：切换正式环境；定价先按 README §5 的买断 $49（或 $9/月），跑 4 周再调
+1. ☐ Paddle 沙箱：注册 → 建产品 "StackLab Pro" → 一次性价格 $49 → 拿 client token → 仓库 Secrets `PADDLE_CLIENT_TOKEN` / `PADDLE_PRICE_ID`，Variable `VITE_PADDLE_ENV=sandbox` → 测试卡跑通 → 页面拿到激活码 → 打印无水印
+2. ✅ Paddle 审核需要的页面：ProPanel（定价、退款、荣誉制说明）、`/privacy`、`/terms`（含 14 天退款条款）
+3. ☐ 联系邮箱（两个法务页的 `support@example.com`）
+4. ☐ Paddle 后台确认 14 天退款政策
+5. ☐ 切换正式环境：Variable `VITE_PADDLE_ENV=production` + live token / price → 跑 4 周再调价
 
 香港公司 + Stripe 放到**有稳定收入之后**（首年固定成本约 HK$6,000–12,000，待核实），W8 时根据收入决定要不要启动。
 
@@ -108,11 +116,12 @@
 
 | 项目 | 费用 | 备注 |
 |---|---|---|
-| 域名 | $12–30 / 年 | 待核实 |
-| Cloudflare Pages | $0 | 免费额度足够 |
+| 域名 | $0 → 有收入后 $12–30 / 年 | 决策 8-4：GitHub Pages 子域名先上线 |
+| GitHub Pages | $0 | 公开仓库免费，Actions 分钟数免费额度足够 |
+| Cloudflare Worker + KV（匿名计数） | $0 | 免费额度内（按天聚合后每天只有几个 key 在写） |
 | Paddle | 0 固定费，按笔抽成 | 沙箱免费 |
 | OG 图 / 设计 | $0 | 自己用截图做 |
-| **合计** | **< $30** | 不买课程、不买工具、不投广告 |
+| **合计** | **< $30（可为 $0）** | 不买课程、不买工具、不投广告 |
 
 香港公司放到 W8 之后再决定（首年约 HK$6,000–12,000 ≈ ¥5,500–11,000，待核实）。
 
