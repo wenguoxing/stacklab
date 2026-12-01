@@ -98,8 +98,8 @@
 - **不用 GA，不加任何第三方 analytics 脚本**——页面上承诺了 "no tracking"，加 GA 就是自打嘴巴。
 - GitHub Pages 没有访客统计；不打任何第三方脚本（Cloudflare Web Analytics 的 JS 也是第三方）。搜索表现看 Search Console。
 - 搜索表现：Search Console（展示、点击、平均排名、真实查询词）。
-- 转化代理指标：四个匿名事件（`print` · `pro_click` · `pro_checkout` · `pro_activated`）已实现，走自建 Cloudflare Worker（`docs/METRICS.md` §5）；仓库 Variable `VITE_METRICS_ENDPOINT` 为空时什么都不发。
-- 每周一记一次到 `docs/METRICS.md`。
+- 转化代理指标：四个匿名事件（`print` · `pro_click` · `pro_checkout` · `pro_activated`）已实现，走自建 Cloudflare Worker（`METRICS.md` §5）；仓库 Variable `VITE_METRICS_ENDPOINT` 为空时什么都不发。
+- 每周一记一次到 `METRICS.md`。
 
 ## 7. 上线前必做（对应 `ROADMAP.md` W1–W2）
 

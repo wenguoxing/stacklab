@@ -2,7 +2,7 @@
 /**
  * Re-issue a StackLab Pro activation key from a Paddle transaction id.
  *
- * Support flow (docs/ROADMAP.md §5): a buyer who lost the key — or who closed
+ * Support flow (docs/zh/ROADMAP.md §5): a buyer who lost the key — or who closed
  * the checkout before `checkout.completed` fired — forwards the Paddle receipt.
  * Check the transaction id in the Paddle dashboard, then run:
  *

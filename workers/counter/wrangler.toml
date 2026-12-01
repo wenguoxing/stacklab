@@ -1,4 +1,4 @@
-# StackLab anonymous event counter — see docs/METRICS.md §5.
+# StackLab anonymous event counter — see docs/zh/METRICS.md §5.
 # Deploy (run inside workers/counter/):
 #   npx wrangler login && npx wrangler deploy
 # The KV namespace must be created once first:

@@ -1,5 +1,5 @@
 /**
- * Anonymous, first-party usage counter (docs/METRICS.md §5, option B).
+ * Anonymous, first-party usage counter (docs/zh/METRICS.md §5, option B).
  * Sends nothing but the event name — no ids, no dimensions, no referrer — and
  * only when VITE_METRICS_ENDPOINT points at our own Cloudflare Worker.
  * Never throws and never blocks the UI.

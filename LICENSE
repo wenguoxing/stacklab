@@ -1,0 +1,94 @@
+StackLab Source-Available Licence
+Version 1.0 — 30 November 2026
+Copyright © 2026 wenguoxing ("the Licensor"). All rights reserved.
+
+This licence covers the source code, documentation, screenshots and other
+material in this repository ("the Software"), together with the hosted
+application at https://wenguoxing.github.io/stacklab/ ("the Hosted Service").
+Use of the Hosted Service is also governed by the Terms of Service at
+https://wenguoxing.github.io/stacklab/terms/. By using the Software or the
+Hosted Service you agree to this licence.
+
+1. Hosted Service — free to use
+
+  You may use the Hosted Service free of charge for any lawful purpose,
+  personal or commercial, including on behalf of your employer. Reports
+  produced by the free tier carry a watermark and omit the company and notes
+  fields. Pro is an optional paid licence described in section 3.
+
+2. Source code — review and personal evaluation only
+
+  Permission is granted to read, download, compile and run the Software, and
+  to modify it privately, for your own evaluation, learning and review.
+
+  This permission does NOT include the right to:
+
+    a. distribute, publish or otherwise make the Software, or any substantial
+       part of it, available to any third party, in source or compiled form;
+    b. host, operate or offer the Software, or a derivative of it, as a
+       service to third parties;
+    c. sell, resell, sublicense, rent, lease or otherwise commercialise the
+       Software;
+    d. remove or alter any licence, copyright, attribution or watermark
+       notice contained in the Software or its output;
+    e. use the Software, modified or not, as part of, or to create, a product
+       presented under a different name or brand;
+    f. circumvent, disable or bypass the Pro licensing mechanism, or generate
+       licence keys other than through the official purchase process.
+
+  Forking this repository on GitHub for the purposes described above is
+  permitted; a fork remains subject to this licence and must keep this
+  notice.
+
+3. Pro licence
+
+  A Pro licence is sold as a one-time purchase, per engineer, through Paddle
+  (merchant of record) or by arrangement with the Licensor. Subject to the
+  Terms of Service, a licensee may activate the licence on the machines and
+  browsers they personally use, including a work and a home computer.
+
+  A licence may not be shared with colleagues, resold, sublicensed,
+  transferred or published. One licence per engineer: buying a single
+  licence for a team is not permitted. Licences are issued on an honour
+  system and are not technically bound to one device; by purchasing you
+  agree to these limits.
+
+  Refunds are given within 14 days of purchase on request by email, after
+  which the licence must be deactivated.
+
+4. Contributions
+
+  By submitting a pull request or other contribution to this repository, you
+  agree that your contribution may be distributed under this licence and
+  that you retain the copyright in it.
+
+5. No warranty
+
+  THE SOFTWARE AND THE HOSTED SERVICE ARE PROVIDED "AS IS", WITHOUT WARRANTY
+  OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND
+  NON-INFRINGEMENT. StackLab is an engineering estimation tool for design
+  review. It is not validated or certified software, and its output must not
+  be the sole basis for a safety-critical decision.
+
+6. Limitation of liability
+
+  To the maximum extent permitted by law, the Licensor shall not be liable
+  for any indirect, incidental, special, consequential or exemplary damages
+  arising out of or relating to the Software or the Hosted Service. The
+  Licensor's total aggregate liability is limited to the amount you actually
+  paid for Pro, or USD 49 if you have not purchased Pro.
+
+7. Termination
+
+  This licence terminates automatically if you breach it. Sections 5 and 6
+  survive termination.
+
+8. Governing law
+
+  This licence is governed by the laws of the Hong Kong Special
+  Administrative Region, without regard to its conflict-of-law principles.
+  Any dispute shall first be raised by email so that the parties can try to
+  resolve it within 30 days.
+
+Contact: wenguoxing@126.com

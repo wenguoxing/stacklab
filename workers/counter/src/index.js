@@ -1,6 +1,6 @@
 // StackLab anonymous event counter: Cloudflare Worker + KV.
 // Accepts POST {"event":"<name>"}; keeps one counter per event per UTC day.
-// Never reads the IP, never logs, never sets cookies. See docs/METRICS.md §5.
+// Never reads the IP, never logs, never sets cookies. See docs/zh/METRICS.md §5.
 const EVENT_OK = /^[a-z_]{1,32}$/;
 const MAX_BODY = 256;
 const CORS = {

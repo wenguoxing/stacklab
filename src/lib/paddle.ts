@@ -3,7 +3,7 @@ import { today, type ProLicense } from './pro';
 /**
  * Thin wrapper around the Paddle Billing JS SDK (window.Paddle, loaded on
  * demand from cdn.paddle.com). Only the public client token lives in the
- * bundle; the secret key is used by the webhook worker only (docs/METRICS.md).
+ * bundle; the secret key is used by the webhook worker only (docs/zh/METRICS.md).
  */
 export interface PaddleCheckoutEvent {
   name: string;
