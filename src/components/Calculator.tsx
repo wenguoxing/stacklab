@@ -248,7 +248,7 @@ export function Calculator({
                 + Add contributor
               </button>
               <span className="add-hint">
-                {n} / {MAX_COMPONENTS} contributors · CSV import coming soon
+                {n} / {MAX_COMPONENTS} contributors
               </span>
             </div>
 

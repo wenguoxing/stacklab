@@ -86,11 +86,11 @@ export function Histogram({ mc, decimals, unit, lsl, usl }: HistogramProps) {
       <div className="hist-legend">
         <span>
           <i className="swatch" style={{ background: '#c9d7f7' }} />
-          In spec
+          In
         </span>
         <span>
           <i className="swatch" style={{ background: '#f3c9c9' }} />
-          Out of spec
+          Out
         </span>
         <span>
           <i className="swatch" style={{ background: 'var(--accent)' }} />

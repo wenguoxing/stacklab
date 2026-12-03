@@ -27,6 +27,7 @@ export function Report({ state, analysis, pro }: ReportProps) {
   const today = new Date().toISOString().slice(0, 10);
   const ppm = cap ? cap.ppm : (mc?.ppm ?? null);
   const anyNormal = valid.some((c) => c.dist === 'normal');
+  const promoUrl = SITE_URL.replace(/^https?:\/\//, '');
 
   return (
     <div className="report">
@@ -54,7 +55,7 @@ export function Report({ state, analysis, pro }: ReportProps) {
             <div>Generated with StackLab Pro</div>
           ) : (
             <div>
-              Generated with StackLab (free) · Remove the watermark: {SITE_URL}/#pro
+              StackLab free · Remove watermark: {promoUrl}/#pro
             </div>
           )}
         </div>
