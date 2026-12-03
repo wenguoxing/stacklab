@@ -28,6 +28,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Validate Paddle build configuration
+        run: npm run check:paddle
+        env:
+          VITE_PADDLE_ENV: ${{ vars.VITE_PADDLE_ENV }}
+          VITE_PADDLE_CLIENT_TOKEN: ${{ secrets.PADDLE_CLIENT_TOKEN }}
+          VITE_PADDLE_PRICE_ID: ${{ secrets.PADDLE_PRICE_ID }}
       - name: Build
         run: npm run build
         env:

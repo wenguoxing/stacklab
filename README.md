@@ -80,7 +80,7 @@ The calculator is identical in both tiers — every method and every feature is 
 | Price | $0 | $49, one-time, per engineer — no subscription |
 | Refund | — | 14 days, email us |
 
-**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`; if they are absent, StackLab shows an email fallback instead of failing. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/).
+**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`. Unconfigured local development shows an email fallback; production deployment fails `check:paddle` instead of shipping a broken checkout. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/).
 
 ## Quick start
 
@@ -108,12 +108,12 @@ All settings are Vite environment variables and end up in the browser bundle —
 | Variable | Purpose |
 |---|---|
 | `VITE_SITE_URL` | Public origin without a trailing slash — canonical URL, `og:image`, sitemap and the watermark link |
-| `VITE_PADDLE_ENV` | `sandbox` or `production`; unset disables online checkout |
+| `VITE_PADDLE_ENV` | `sandbox` or `production`; unset disables online checkout locally, but production CI requires it |
 | `VITE_PADDLE_CLIENT_TOKEN` | Paddle client token (public by design). Production requires a `live_` token; sandbox requires a `test_` token |
 | `VITE_PADDLE_PRICE_ID` | Paddle price id for the Pro licence |
 | `VITE_METRICS_ENDPOINT` | Optional first-party anonymous event counter (Cloudflare Worker in `workers/counter/`); empty means nothing is sent |
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: `npm ci` → tests → build → `check:site` → GitHub Pages.
+Pushing to `main` runs `.github/workflows/deploy.yml`: `npm ci` → tests → `check:paddle` → build → `check:site` → GitHub Pages. Copy `.env.example` to `.env.local` for local checkout testing; its site URL points at localhost.
 
 ## Privacy
 

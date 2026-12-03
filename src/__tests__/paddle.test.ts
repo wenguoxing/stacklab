@@ -1,5 +1,14 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { isPaddleConfigured, licenseFromEvent, type PaddleCheckoutEvent } from '../lib/paddle';
+import type { Paddle } from '@paddle/paddle-js';
+import { licenseFromEvent, type PaddleCheckoutEvent } from '../lib/paddle';
+
+const paddleMocks = vi.hoisted(() => ({
+  initializePaddle: vi.fn(),
+}));
+
+vi.mock('@paddle/paddle-js', () => ({
+  initializePaddle: paddleMocks.initializePaddle,
+}));
 
 const ev = (data: unknown): PaddleCheckoutEvent => ({ name: 'checkout.completed', data });
 
@@ -9,6 +18,8 @@ beforeEach(() => {
   vi.stubEnv('VITE_PADDLE_ENV', '');
   vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', '');
   vi.stubEnv('VITE_PADDLE_PRICE_ID', '');
+  vi.resetModules();
+  paddleMocks.initializePaddle.mockReset();
 });
 
 afterEach(() => {
@@ -60,23 +71,81 @@ describe('licenseFromEvent', () => {
   });
 });
 
-describe('isPaddleConfigured', () => {
-  it('is false by default (nothing configured)', () => {
-    expect(isPaddleConfigured()).toBe(false);
+describe('openCheckout', () => {
+  it('initializes Paddle and opens the exact configured one-time price', async () => {
+    vi.stubEnv('VITE_PADDLE_ENV', 'production');
+    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'live_client');
+    vi.stubEnv('VITE_PADDLE_PRICE_ID', 'pri_live');
+
+    const open = vi.fn();
+    paddleMocks.initializePaddle.mockResolvedValue({ Initialized: true, Checkout: { open } } as unknown as Paddle);
+    const { openCheckout } = await import('../lib/paddle');
+
+    await openCheckout({ onCompleted: vi.fn(), onError: vi.fn() });
+
+    expect(paddleMocks.initializePaddle).toHaveBeenCalledWith(
+      expect.objectContaining({
+        environment: 'production',
+        token: 'live_client',
+        eventCallback: expect.any(Function),
+      }),
+    );
+    expect(open).toHaveBeenCalledWith({
+      items: [{ priceId: 'pri_live', quantity: 1 }],
+      settings: expect.objectContaining({
+        displayMode: 'overlay',
+        variant: 'one-page',
+        successUrl: expect.stringMatching(/\/welcome\/$/),
+      }),
+    });
   });
 
-  it('requires env + token + price together', () => {
-    vi.stubEnv('VITE_PADDLE_ENV', 'sandbox');
-    expect(isPaddleConfigured()).toBe(false);
-    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'test_abc');
-    expect(isPaddleConfigured()).toBe(false);
-    vi.stubEnv('VITE_PADDLE_PRICE_ID', 'pri_abc');
-    expect(isPaddleConfigured()).toBe(true);
-    vi.stubEnv('VITE_PADDLE_ENV', 'live'); // not a known environment
-    expect(isPaddleConfigured()).toBe(false);
-    vi.stubEnv('VITE_PADDLE_ENV', ' production ');
-    expect(isPaddleConfigured()).toBe(false); // production needs a live_ token
-    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'live_abc');
-    expect(isPaddleConfigured()).toBe(true);
+  it('routes checkout.completed through the license parser', async () => {
+    vi.stubEnv('VITE_PADDLE_ENV', 'production');
+    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'live_client');
+    vi.stubEnv('VITE_PADDLE_PRICE_ID', 'pri_live');
+
+    paddleMocks.initializePaddle.mockResolvedValue({
+      Initialized: true,
+      Checkout: { open: vi.fn() },
+    } as unknown as Paddle);
+    const { openCheckout } = await import('../lib/paddle');
+    const onCompleted = vi.fn();
+    await openCheckout({ onCompleted, onError: vi.fn() });
+
+    const { eventCallback } = paddleMocks.initializePaddle.mock.calls[0][0] as { eventCallback: (e: unknown) => void };
+    eventCallback({ name: 'checkout.completed', data: { transaction_id: 'txn_1', customer: { id: 'ctm_1' } } });
+
+    expect(onCompleted).toHaveBeenCalledWith(expect.objectContaining({ tx: 'txn_1', customerId: 'ctm_1' }));
+  });
+
+  it('reports a load failure and tells the visitor to refresh instead of opening checkout', async () => {
+    vi.stubEnv('VITE_PADDLE_ENV', 'production');
+    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'live_client');
+    vi.stubEnv('VITE_PADDLE_PRICE_ID', 'pri_live');
+
+    const open = vi.fn();
+    paddleMocks.initializePaddle.mockResolvedValue({ Initialized: false, Checkout: { open } } as unknown as Paddle);
+    const { openCheckout } = await import('../lib/paddle');
+    const onError = vi.fn();
+
+    await openCheckout({ onCompleted: vi.fn(), onError });
+
+    expect(open).not.toHaveBeenCalled();
+    expect(onError).toHaveBeenCalledWith(expect.stringMatching(/refresh/i));
+  });
+
+  it('reports a CDN rejection and tells the visitor to refresh', async () => {
+    vi.stubEnv('VITE_PADDLE_ENV', 'production');
+    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'live_client');
+    vi.stubEnv('VITE_PADDLE_PRICE_ID', 'pri_live');
+
+    paddleMocks.initializePaddle.mockRejectedValue(new Error('Paddle script failed to load'));
+    const { openCheckout } = await import('../lib/paddle');
+    const onError = vi.fn();
+
+    await openCheckout({ onCompleted: vi.fn(), onError });
+
+    expect(onError).toHaveBeenCalledWith(expect.stringMatching(/refresh/i));
   });
 });

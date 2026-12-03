@@ -57,7 +57,7 @@
 2. ☐ CSV 导入 / 导出贡献表（backlog，看数据再做）
 3. ☐ 保存多个项目（backlog，不上云）
 4. ✅ 激活码（`src/lib/pro.ts`）+ 签发 / 补发工具 `scripts/make-key.mjs`
-5. ✅ Paddle 结账封装（`src/lib/paddleConfig.ts` + `src/lib/paddle.ts`；未配置环境变量时显示邮箱兜口，不会报错）
+5. ✅ Paddle 结账封装（`src/lib/paddleConfig.ts` + `src/lib/paddle.ts`；本地未配置环境变量时显示邮箱兜底，生产 CI 配置无效则直接失败）
 
 **支付路径（跳过沙箱，直接用 live 账号做非扣款验证）：**
 

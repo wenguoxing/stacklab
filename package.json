@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:paddle": "node scripts/check-paddle-config.mjs",
     "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {

@@ -112,6 +112,12 @@ export function buildCheckoutOptions(config: PaddleConfig, successUrl: string): 
 let paddlePromise: Promise<Paddle> | null = null;
 let currentHandler: ((e: PaddleEventData) => void) | undefined;
 
+function initializationError(message: string): Error {
+  const err = new Error(`${message} Refresh this page and try again.`);
+  err.name = 'PaddleInitializationError';
+  return err;
+}
+
 function ensurePaddle(config: PaddleConfig): Promise<Paddle> {
   if (!paddlePromise) {
     paddlePromise = initializePaddle({
@@ -119,8 +125,11 @@ function ensurePaddle(config: PaddleConfig): Promise<Paddle> {
       token: config.token,
       eventCallback: (e) => currentHandler?.(e),
     }).then((p) => {
-      if (!p) throw new Error('Paddle checkout did not initialize.');
+      if (!p || !p.Initialized) throw initializationError('Paddle checkout did not initialize.');
       return p;
+    }).catch((err: unknown) => {
+      if (err instanceof Error && err.name === 'PaddleInitializationError') throw err;
+      throw initializationError('Paddle checkout could not load.');
     });
   }
   return paddlePromise;
