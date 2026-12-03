@@ -5,7 +5,7 @@
 > 纯前端（React + TypeScript），**所有计算在浏览器里完成，数据不上传、无 Cookie、无第三方 analytics、无账号**。
 > Free 版报告带水印；**Pro（$49 买断）**去掉水印并在报告抬头加公司名 / 备注。
 
-状态：**已上线** 🟢 **https://wenguoxing.github.io/stacklab/**（2026-11-30，GitHub Pages via Actions）。MVP + Pro 已实现：单元测试 64/64 ✅ · `npm run build` ✅ · `npm run check:site` ✅ · Free/Pro 打印冒烟 19/19 ✅（提交 `85d5556`）；GitHub Actions 部署 run #2 build + deploy 全绿。Pro 在线结账会在 Paddle 沙箱 secrets 填入后的下一次构建自动开启，在此之前 “Buy Pro” 按钮是指向邮箱的链接（第 4 节第 5 条）。
+状态：**已上线** 🟢 **https://wenguoxing.github.io/stacklab/**（2026-11-30，GitHub Pages via Actions）。MVP + Pro 已实现：单元测试 70/70 ✅ · `npm run build` ✅ · `npm run check:site` ✅ · Free/Pro 打印冒烟 19/19 ✅（提交 `85d5556`）；GitHub Actions 部署 run #2 build + deploy 全绿。Pro 的 Paddle 结账已改为官方 `@paddle/paddle-js` 一页式 overlay；在 Actions 配好生产环境变量后自动开启，未配置时显示邮箱兜底，不会报错（第 4 节第 5 条）。
 
 > 本文件是 StackLab 的**中文规划 / 运营笔记**（为什么做、怎么卖、路线图、SEO、指标）。面向用户的英文产品说明见仓库根目录 `README.md`；法律条款见根目录 `LICENSE` 与 `public/terms/`。`docs/zh/` 下的文档可以自由修改，不属于对外承诺。
 
@@ -37,7 +37,7 @@
 - **导入 / 导出** `.stacklab.json` 项目文件；自动保存到 localStorage
 - **打印即报告**：`Ctrl+P` 输出带日期、样本数、种子、方法表、能力表、直方图、假设说明和签字栏的 A4 PDF
 - **Pro（$49 买断）**：Free 报告平铺 "STACKLAB · FREE REPORT" 水印；Pro 无水印，并在抬头显示**公司名 + 报告备注**（`Calculator` 里两个输入框，Free 下不显示）。激活码存在 localStorage，同一把钥匙换机器输入即可恢复
-- **Paddle 结账**：ProPanel 内嵌 Paddle.js 弹窗（沙箱 / 正式两套环境）；`checkout.completed` 后自动把交易号 + 客户 id + 邮箱编成激活码显示给用户
+- **Paddle 结账**：官方 `@paddle/paddle-js` 一页式 overlay（沙箱 / 正式两套环境，生产要求 `live_` client token）；`checkout.completed` 后自动把交易号 + 客户 id + 邮箱编成激活码显示给用户，成功后返回 `/welcome/`
 - **隐私优先**：无 Cookie、无第三方 analytics、无账号；可选的**第一方匿名事件计数**（只发事件名，见 `METRICS.md` §5）——本身就是对制造业质量部门的卖点
 
 ## 3. 本地运行
@@ -47,7 +47,7 @@
 ```powershell
 npm install          # 已安装
 npm run dev          # http://localhost:5173
-npm test             # vitest：64 个用例（math 30 · storage 7 · pro 12 · paddle 9 · metrics 6）
+npm test             # vitest：70 个用例（math 30 · storage 7 · pro 12 · paddle 15 · metrics 6）
 npm run build        # tsc --noEmit（两份 tsconfig：浏览器应用 + 测试/脚本）+ vite build → dist/
 npm run preview      # 本地预览生产构建
 npm run check:site   # 部署门禁：占位 URL / 邮箱、缺文件、空 canonical、绝对 /assets/ 路径 → 有问题 exit 1
@@ -64,11 +64,11 @@ npm run check:site   # 部署门禁：占位 URL / 邮箱、缺文件、空 cano
    `npm ci` → `npm test` → `npm run build`（注入 Paddle / 计数的 secrets & variables）→ `npm run check:site`（严格模式，占位符直接失败）→ 发布到 **https://wenguoxing.github.io/stacklab/**
 4. ✅ **占位符已全部替换**（`check:site` 在 CI 里继续拦截）：
    - `.env` 的 `VITE_SITE_URL=https://wenguoxing.github.io/stacklab`——它驱动 canonical / og:url / og:image / sitemap / robots / 水印里的升级链接。故意放在 `.env` 而不是 CI variable：空的 CI variable 会让 canonical 变成 `https:///`。
-   - 联系邮箱 `wenguoxing@126.com`：`public/privacy/index.html` ×1、`public/terms/index.html` ×2、`src/lib/site.ts` 的 `SUPPORT_EMAIL`（ProPanel 在 Paddle 未配置时显示邮件入口）。
+   - 联系邮箱 `wenguoxing@hotmail.com`：`public/privacy/index.html` ×1、`public/terms/index.html` ×2、`src/lib/site.ts` 的 `SUPPORT_EMAIL`（ProPanel 在 Paddle 未配置时显示邮件入口）。
    - `public/terms/index.html` §10 的 governing law 仍写香港，**公司注册地确定后再确认**（唯一保留的 TODO）。
 5. **仓库设置**：Settings → Secrets and variables → Actions
-   - **Secrets**（待添加）：`PADDLE_CLIENT_TOKEN`、`PADDLE_PRICE_ID`（client token 本身是公开的，放 secrets 只是不想把账号信息放在公开仓库里）
-   - **Variables**：`VITE_PADDLE_ENV` 已设为 `sandbox`（2026-11-30 通过 API 写入）——正式收款前改成 `production`；`VITE_METRICS_ENDPOINT` 留空（Cloudflare Worker 地址；留空 = 什么都不发）
+   - **Secrets**（已添加）：`PADDLE_CLIENT_TOKEN` = live client token、`PADDLE_PRICE_ID` = $49 一次性价格 id（client token 本身是公开的，放 secrets 只是不想把账号信息放在公开仓库里；**永远不要把 live API key 配到 `VITE_*`**）
+   - **Variables**：`VITE_PADDLE_ENV` 已设为 `production`；`VITE_METRICS_ENDPOINT` 留空（Cloudflare Worker 地址；留空 = 什么都不发）
 6. **以后买域名**：改 `.env` + Pages 的 Custom domain，代码不用动（`vite.config.ts` 的 `base: './'` 对两种部署都成立）。
 7. **国内网络推拉 GitHub**：全局 `http.sslBackend=schannel` 时 github.com 的 TLS 握手经常被重置（push 卡住或 `RPC failed`），`api.github.com` 不受影响。本仓库已设 `git config http.sslBackend openssl`（仓库级）；其他仓库要一样处理就 `git config --global http.sslBackend openssl`。
 ## 5. 商业模式（已决定，2026-11-30）
@@ -146,12 +146,13 @@ src/
     types.ts  math.ts       全部计算（无 DOM 依赖，可单测）
     format.ts  labels.ts  presets.ts  storage.ts
     pro.ts                  激活码编解码 + localStorage（stacklab.pro.v1）
-    paddle.ts               Paddle.js CDN 加载（15 s 超时）、结账、事件 → 激活码
+    paddleConfig.ts         Paddle 环境变量校验（生产 / 沙箱 token 前缀，缺配置时显式失败）
+    paddle.ts               官方 @paddle/paddle-js 初始化、一页式 overlay 结账、事件 → 激活码
     metrics.ts              匿名事件计数（sendBeacon / fetch keepalive；端点为空则不发）
     site.ts                 SITE_URL（来自 VITE_SITE_URL）+ asset()
   styles/                   base.css（变量 / 排版）app.css（布局 / 组件 / 打印）
   __tests__/
-    math.test.ts (30)  storage.test.ts (7)  pro.test.ts (12)  paddle.test.ts (9)  metrics.test.ts (6)
+    math.test.ts (30)  storage.test.ts (7)  pro.test.ts (12)  paddle.test.ts (15)  metrics.test.ts (6)
 README.md                    英文产品说明（功能 / 三种方法 / Free vs Pro / 截图 / 快速开始）
 LICENSE                       Source-available 许可（托管版 Free 可自由使用；Pro 需购买；禁止再分发 / 托管 / 绕过）
 screenshots/                  README 用截图（桌面 / 移动 / Free 与 Pro 报告）

@@ -22,8 +22,9 @@ const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
 const privacy = read(join('privacy', 'index.html'));
 const terms = read(join('terms', 'index.html'));
+const welcome = read(join('welcome', 'index.html'));
 
-for (const rel of ['og.png', 'favicon.svg', 'legal.css', join('privacy', 'index.html'), join('terms', 'index.html')]) {
+for (const rel of ['og.png', 'favicon.svg', 'legal.css', join('privacy', 'index.html'), join('terms', 'index.html'), join('welcome', 'index.html')]) {
   if (!existsSync(join(dist, rel))) problems.push(`missing: ${rel}`);
 }
 
@@ -40,8 +41,11 @@ if (!allow) {
   for (const [name, text] of [
     ['privacy/index.html', privacy],
     ['terms/index.html', terms],
+    ['welcome/index.html', welcome],
   ]) {
-    if (/example\.com/.test(text)) problems.push(`${name}: placeholder contact email — replace support@example.com`);
+    if (/example\.com|wenguoxing@126\.com/.test(text)) {
+      problems.push(`${name}: placeholder or stale contact email — replace it with wenguoxing@hotmail.com`);
+    }
   }
 }
 

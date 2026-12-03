@@ -1,7 +1,15 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { isPaddleConfigured, licenseFromEvent, type PaddleCheckoutEvent } from '../lib/paddle';
 
 const ev = (data: unknown): PaddleCheckoutEvent => ({ name: 'checkout.completed', data });
+
+beforeEach(() => {
+  // Vite loads .env.local before tests. Clear the Paddle variables so local
+  // credentials cannot make these unit tests environment-dependent.
+  vi.stubEnv('VITE_PADDLE_ENV', '');
+  vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', '');
+  vi.stubEnv('VITE_PADDLE_PRICE_ID', '');
+});
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -67,6 +75,8 @@ describe('isPaddleConfigured', () => {
     vi.stubEnv('VITE_PADDLE_ENV', 'live'); // not a known environment
     expect(isPaddleConfigured()).toBe(false);
     vi.stubEnv('VITE_PADDLE_ENV', ' production ');
+    expect(isPaddleConfigured()).toBe(false); // production needs a live_ token
+    vi.stubEnv('VITE_PADDLE_CLIENT_TOKEN', 'live_abc');
     expect(isPaddleConfigured()).toBe(true);
   });
 });

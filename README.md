@@ -80,7 +80,7 @@ The calculator is identical in both tiers — every method and every feature is 
 | Price | $0 | $49, one-time, per engineer — no subscription |
 | Refund | — | 14 days, email us |
 
-**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). While online checkout is still being set up, the Buy button opens a pre-filled email instead. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/).
+**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`; if they are absent, StackLab shows an email fallback instead of failing. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/).
 
 ## Quick start
 
@@ -95,7 +95,7 @@ Requires Node.js 20 or later (CI uses 22).
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # vitest — 64 tests (math, storage, pro, paddle, metrics)
+npm test           # vitest — unit tests for math, storage, Pro, Paddle and metrics
 npm run build      # type-check + production build to dist/
 npm run preview    # serve the production build locally
 npm run check:site # pre-deploy guard: no placeholder URLs or emails in dist/
@@ -103,13 +103,13 @@ npm run check:site # pre-deploy guard: no placeholder URLs or emails in dist/
 
 ### Build-time configuration
 
-All settings are Vite environment variables and end up in the browser bundle — never put a secret in a `VITE_*` variable. Defaults live in the committed `.env`; GitHub Actions overrides them from repository variables and secrets.
+All settings are Vite environment variables and end up in the browser bundle — never put a secret in a `VITE_*` variable. Copy `.env.example` to `.env.local` for local development; GitHub Actions overrides them from repository variables and secrets.
 
 | Variable | Purpose |
 |---|---|
 | `VITE_SITE_URL` | Public origin without a trailing slash — canonical URL, `og:image`, sitemap and the watermark link |
-| `VITE_PADDLE_ENV` | `sandbox` or `production`; empty disables online checkout |
-| `VITE_PADDLE_CLIENT_TOKEN` | Paddle client token (public by design) |
+| `VITE_PADDLE_ENV` | `sandbox` or `production`; unset disables online checkout |
+| `VITE_PADDLE_CLIENT_TOKEN` | Paddle client token (public by design). Production requires a `live_` token; sandbox requires a `test_` token |
 | `VITE_PADDLE_PRICE_ID` | Paddle price id for the Pro licence |
 | `VITE_METRICS_ENDPOINT` | Optional first-party anonymous event counter (Cloudflare Worker in `workers/counter/`); empty means nothing is sent |
 
