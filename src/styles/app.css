@@ -343,7 +343,7 @@
 .table-scroll { overflow-x: auto; }
 .ctable {
   width: 100%;
-  min-width: 620px;
+  min-width: 686px;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 13px;
@@ -382,10 +382,10 @@
   padding-left: 12px;
   user-select: none;
 }
-.ctable .c-label { width: auto; min-width: 100px; }
+.ctable .c-label { width: 144px; }
 .ctable .c-num { width: 58px; }
 .ctable .c-sense { width: 42px; }
-.ctable .c-dist { width: 84px; }
+.ctable .c-dist { width: 78px; }
 .ctable .c-cp { width: 50px; }
 .ctable .c-der { width: 72px; }
 .ctable .c-del { width: 30px; }
