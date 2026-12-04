@@ -43,9 +43,16 @@ jobs:
           VITE_METRICS_ENDPOINT: ${{ vars.VITE_METRICS_ENDPOINT }}
       - name: Guard against placeholder URLs / emails in dist
         run: npm run check:site
-      - uses: actions/configure-pages@v5
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Explain Pages enablement failure
+        if: failure() && steps.pages.outcome == 'failed'
+        env:
+          REPO: ${{ github.repository }}
+        run: echo "::error title=GitHub Pages is not enabled for this repository::The default GITHUB_TOKEN cannot create a Pages site. Open https://github.com/$REPO/settings/pages, set Source to 'GitHub Actions', then re-run this workflow."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
