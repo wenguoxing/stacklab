@@ -155,6 +155,7 @@ export default function App() {
           <nav className="footer-links" aria-label="Legal">
             <a href={asset('privacy/')}>Privacy</a>
             <a href={asset('terms/')}>Terms</a>
+            <a href={asset('refund-policy/')}>Refund policy</a>
             <a href="#pro">Pro</a>
           </nav>
           <span>No cookies · No third-party analytics · No account</span>

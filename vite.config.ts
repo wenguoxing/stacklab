@@ -19,7 +19,7 @@ function siteFilesPlugin(): Plugin {
         .replace(/\/+$/, '');
     },
     generateBundle() {
-      const urls = ['', 'privacy/', 'terms/'].map((p) => `${site}/${p}`);
+      const urls = ['', 'privacy/', 'terms/', 'refund-policy/'].map((p) => `${site}/${p}`);
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

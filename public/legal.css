@@ -1,4 +1,4 @@
-/* Shared stylesheet for the static legal pages (public/privacy, public/terms).
+/* Shared stylesheet for the static legal pages (public/privacy, public/terms, public/refund-policy, public/welcome).
    Vite does not process files under public/, so this file is deliberately self-contained
    and only uses relative paths. Tokens mirror src/styles/base.css. */
 :root {

@@ -78,9 +78,9 @@ The calculator is identical in both tiers — every method and every feature is 
 | A4 PDF report with sign-off lines | ✓, with a light "STACKLAB · FREE REPORT" watermark | ✓, clean |
 | Company name and report notes on the report | — | ✓ |
 | Price | $0 | $49, one-time, per engineer — no subscription |
-| Refund | — | 14 days, email us |
+| Refund | — | 14 days, email us — [policy](https://wenguoxing.github.io/stacklab/refund-policy/) |
 
-**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`. Unconfigured local development shows an email fallback; production deployment fails `check:paddle` instead of shipping a broken checkout. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/).
+**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`. Unconfigured local development shows an email fallback; production deployment fails `check:paddle` instead of shipping a broken checkout. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/) · refunds: [Refund Policy](https://wenguoxing.github.io/stacklab/refund-policy/).
 
 ## Quick start
 
@@ -136,7 +136,7 @@ Read this before quoting a number:
 
 **Source available — not open source.** Copyright © 2026 wenguoxing.
 
-- The hosted app at <https://wenguoxing.github.io/stacklab/> is free to use under the [Terms of Service](https://wenguoxing.github.io/stacklab/terms/).
+- The hosted app at <https://wenguoxing.github.io/stacklab/> is free to use under the [Terms of Service](https://wenguoxing.github.io/stacklab/terms/); refunds follow the [Refund Policy](https://wenguoxing.github.io/stacklab/refund-policy/).
 - The source is published for review, transparency and personal evaluation. You may not redistribute, re-host, sell or rebrand it, and you may not circumvent the Pro licensing.
 - Pro is a paid licence: one per engineer, not for sharing, resale, sublicensing or transfer.
 

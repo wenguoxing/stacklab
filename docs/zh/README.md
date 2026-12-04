@@ -164,7 +164,7 @@ docs/zh/                      中文规划 / 运营笔记（本目录，不是�
   MATH.md     公式、假设、已知简化、适用边界
 public/
   favicon.svg  og.png（1200×630）  legal.css
-  privacy/index.html  terms/index.html   静态法务页（Paddle 审核会看）
+  privacy/index.html  terms/index.html  refund-policy/index.html   静态法务页（Paddle 审核会看；三页页脚互链，首页页脚也链）
   （robots.txt / sitemap.xml 由 vite.config.ts 构建时按 VITE_SITE_URL 生成）
 workers/counter/            已决定（方案 B）：Cloudflare Worker + KV 匿名事件计数（METRICS §5）
   src/index.js  wrangler.toml
@@ -174,4 +174,4 @@ workers/counter/            已决定（方案 B）：Cloudflare Worker + KV 匿
 
 见 `MATH.md`。要点：线性尺寸链、独立贡献、不含 GD&T/MMC/补偿公差、不含温度与过程漂移；Cp/Cpk 基于 Monte Carlo 的 μ 与 σ（非解析值）。报告页脚明确列出这些假设——**这是工程工具，不是认证软件**，报告需由工程师签字负责。
 
-合规面：`/privacy/`（localStorage 键、匿名计数说明、Paddle 作为 Merchant of Record）和 `/terms/`（Free 水印 / Pro $49 / 14 天退款 / 荣誉制许可 / 管辖法律）是静态页，Paddle 审核会看；上线前把联系邮箱和管辖法律两处占位补上。
+合规面：`/privacy/`（localStorage 键、匿名计数说明、Paddle 作为 Merchant of Record）、`/terms/`（Free 水印 / Pro $49 / 14 天退款 / 荣誉制许可 / 管辖法律）和 `/refund-policy/`（14 天无理由退款的申请流程、重复扣款、退款后停用许可）是静态页，Paddle 审核会看，三页页脚互链（2026-12-04 Paddle 审核邮件明确要求网站能找到 ToS / Privacy / Refund 三份文件）；上线前把联系邮箱和管辖法律两处占位补上。

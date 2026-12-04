@@ -4,6 +4,8 @@
 > 所有费率、价格、搜索量都是**估算**；标了"待核实"的要自己查。
 >
 > **2026-12-03 更新**：部署平台原计划 Cloudflare Pages，决策 8-4 改为 **GitHub Pages（Actions）**；Cloudflare 只保留 Worker + KV 做匿名事件计数（`METRICS.md` §5）。Paddle 已建 live 产品 / 一次性价格，代码改为官方 `@paddle/paddle-js` 一页式 overlay，生产 Actions 配置已写入仓库。阶段 C 剩下的是 Paddle live 后台完成 onboarding / 域名审批后，用浏览器确认 overlay 展示 $49；不做真实扣款。
+>
+> **2026-12-04 更新**：Paddle 审核邮件反馈两点：① 说 `https://wenguoxing.github.io/` 不存在 —— 审的是裸域名（404），实际站点在 `/stacklab/`，需在 Paddle 后台把网站 URL 改掉并重新提交审核；② 要求网站能链接到 ToS / Privacy / **Refund Policy** 三份文件 → 已补独立 `/refund-policy/` 页，首页页脚、法务页页脚、Pro 面板、README 全部互链。
 
 ## 1. 总览
 
@@ -62,10 +64,10 @@
 **支付路径（跳过沙箱，直接用 live 账号做非扣款验证）：**
 
 1. ✅ GitHub Actions：Variable `VITE_PADDLE_ENV=production`；Secrets `PADDLE_CLIENT_TOKEN`（live client token）/ `PADDLE_PRICE_ID`（$49 一次性价格 id）→ push `main` 部署
-2. ✅ Paddle 审核需要的页面：ProPanel（定价、退款、荣誉制说明）、`/privacy`、`/terms`（含 14 天退款条款）
+2. ✅ Paddle 审核需要的页面：ProPanel（定价、退款、荣誉制说明）、`/privacy`、`/terms`（含 14 天退款条款）、`/refund-policy`（2026-12-04 补：独立退款政策页，审核邮件明确要求三份文件都能从网站找到）
 3. ✅ 联系邮箱 `wenguoxing@hotmail.com`（隐私页、条款页、ProPanel 未配置 Paddle 时的邮件入口）
 4. ☐ 部署后用浏览器确认 Buy Pro 打开 Paddle overlay 并显示 $49，不进行真实扣款
-5. ☐ Paddle 后台确认 14 天退款政策和域名 / checkout 设置
+5. ☐ Paddle 后台：把网站 URL 从 `https://wenguoxing.github.io/` 改为 `https://wenguoxing.github.io/stacklab/`（审核邮件说"网站不存在"是因为审的是裸域名），重新提交审核，回复邮件附三份政策链接；审核通过后重试 `PATCH /settings/checkout-url`，再用浏览器确认 live overlay 显示 $49
 
 香港公司 + Stripe 放到**有稳定收入之后**（首年固定成本约 HK$6,000–12,000，待核实），W8 时根据收入决定要不要启动。
 

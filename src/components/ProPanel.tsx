@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { track } from '../lib/metrics';
-import { SUPPORT_EMAIL } from '../lib/site';
+import { SUPPORT_EMAIL, asset } from '../lib/site';
 import { isPaddleConfigured, openCheckout } from '../lib/paddle';
 import { encodeActivationKey, parseActivationKey, today, type ProLicense } from '../lib/pro';
 
@@ -97,7 +97,7 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
               <li>No watermark on printed and PDF reports</li>
               <li>Company name and report notes in the header</li>
               <li>Activation key works on every machine you use</li>
-              <li>14-day money-back guarantee</li>
+              <li>14-day money-back guarantee · <a href={asset('refund-policy/')}>Refund policy</a></li>
               <li>No subscription, no expiry, no data collection</li>
             </ul>
           </div>
