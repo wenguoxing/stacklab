@@ -33,6 +33,15 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Static legal links: visible without JavaScript so compliance crawlers that do not
+         execute JS still find ToS / Privacy / Refund. With JS on, the app renders its own footer. -->
+    <noscript>
+      <nav aria-label="Legal">
+        <a href="%BASE_URL%privacy/">Privacy Policy</a>
+        <a href="%BASE_URL%terms/">Terms of Service</a>
+        <a href="%BASE_URL%refund-policy/">Refund Policy</a>
+      </nav>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

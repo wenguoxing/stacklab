@@ -58,6 +58,14 @@ if (/src="\/assets\/|href="\/assets\//.test(index)) {
   problems.push('index.html: absolute /assets/ path — vite base must be "./" for a project-page deploy');
 }
 
+// Paddle (and other payment / verification reviewers) require the site to link to its
+// ToS, Privacy notice and Refund policy from the page HTML itself. The app footer is
+// rendered client-side, so index.html must also carry static links that work without JS.
+for (const legal of ['privacy/', 'terms/', 'refund-policy/']) {
+  if (!index.includes(`href="./${legal}"`)) {
+    problems.push(`index.html: missing static legal link to ${legal} (keep the <noscript> legal nav in index.html)`);
+  }
+}
 if (problems.length > 0) {
   console.error('check:site FAILED:');
   for (const p of problems) console.error(`  - ${p}`);
