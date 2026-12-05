@@ -83,8 +83,8 @@
 
 **Files:** `src/lib/api.ts`、`src/__tests__/api.test.ts`、`src/vite-env.d.ts`
 **Interfaces:** `getApiEndpoint()`、`fetchLicence(txn) → ProLicense`、`createPortalUrl(txn) → string`、`ApiError{status}`
-- [ ] 测试：endpoint 空 / 非 https 非本地 / 带路径 → null；`fetchLicence` 校验响应形状（`at` 必须 `YYYY-MM-DD`）、非 2xx 抛 `ApiError(status)`、网络错误抛 `ApiError(0)`；`createPortalUrl` 只接受 `https://`
-- [ ] 红 → 实现 → 绿 → 提交
+- [x] 测试：endpoint 空 / 非 https 非本地 / 带路径 → null；`fetchLicence` 校验响应形状（`at` 必须 `YYYY-MM-DD`）、非 2xx 抛 `ApiError(status)`、网络错误抛 `ApiError(0)`；`createPortalUrl` 只接受 `https://`
+- [x] 红 → 实现 → 绿 → 提交
 
 ### Task 9: ProPanel 接入
 
