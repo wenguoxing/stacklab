@@ -32,7 +32,7 @@ Paddle onboarding 第 3 步要求三件事，全部 **server-side only**，对�
 
 | `data` 类型 | 写入表 | 覆盖的事件 |
 | --- | --- | --- |
-| `SubscriptionNotification` | `subscriptions` | `subscription.created / activated / updated / trialing / past_due / paused / resumed / canceled / imported` |
+| `SubscriptionCreatedNotification` ∪ `SubscriptionNotification`（前者是独立类、不继承后者，必须显式列出） | `subscriptions` | `subscription.created / activated / updated / trialing / past_due / paused / resumed / canceled / imported` |
 | `TransactionNotification` | `transactions`（`customerId` 为 null 则忽略） | `transaction.completed / created / updated / paid / billed / past_due / payment_failed / …` |
 | `CustomerNotification` | `customers` | `customer.created / updated / imported` |
 | 其他（`GenericEvent`） | 忽略，`handled:false` | `product.*`、`payout.*` 等 |
@@ -59,7 +59,7 @@ Paddle onboarding 第 3 步要求三件事，全部 **server-side only**，对�
 - `PADDLE_ENV` 只接受 `production` / `sandbox`，**无默认值**。
 - `PADDLE_API_KEY`、`PADDLE_NOTIFICATION_WEBHOOK_SECRET` 非空。
 - 密钥前缀交叉校验：`pdl_live_` + `sandbox` → 抛错；`pdl_sandbox_` / `pdl_test_` + `production` → 抛错；无法识别的前缀放行（live key 实际形如 `pdl_live_apikey_…`）。
-- `ALLOWED_ORIGIN`：逗号分隔，必须 `https://`，只允许 origin（无路径）。
+- `ALLOWED_ORIGIN`：逗号分隔的裸 origin —— `https://` 任意主机，或仅限本地开发的 `http://localhost[:port]` / `http://127.0.0.1[:port]`；不允许路径 / 查询 / 片段 / 凭据；任一条非法则整列表失败；重复项去重；空值合法（= 不允许任何跨域调用者）。
 - 错误信息只含变量名，**永不回显值**。
 
 ### 2.7 路由（`workers/api/src/index.ts`）

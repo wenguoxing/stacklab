@@ -1,6 +1,6 @@
 // Paid-access policy for mirrored Paddle subscriptions.
 //
-// Rules (docs/zh/superpowers/specs/2026-12-05-paddle-fulfillment-design.md §2.2):
+// Rules (docs/zh/superpowers/specs/2026-12-05-paddle-fulfillment-design.md §2.5):
 //   active / trialing            → access
 //   past_due                     → access for a grace window counted from updated_at, then none
 //   everything else (canceled,

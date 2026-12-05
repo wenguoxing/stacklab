@@ -23,7 +23,7 @@
     </nav>
 
     <main>
-      <p class="legal-meta">Last updated: 4 December 2026</p>
+      <p class="legal-meta">Last updated: 5 December 2026</p>
       <h1>Terms of Service</h1>
 
       <div class="legal-summary">
@@ -49,9 +49,10 @@
       <ul>
         <li><strong>Price.</strong> USD 49, one-time, per person. There is no subscription and no recurring charge. Prices for future purchases may change; an activated licence is not affected.</li>
         <li><strong>Payment.</strong> Processed by Paddle.com (F-Zero Capture, Ltd. and affiliates), which is the <strong>merchant of record</strong>. Paddle’s terms of sale and refund handling apply to the payment itself; these terms govern the licence.</li>
-        <li><strong>Activation key.</strong> After payment you receive an activation key (also shown on the Pro panel). The key encodes the Paddle transaction id, customer id, email and activation date and is stored <strong>only in your browser</strong> (<code>localStorage</code>). There is no account and no server-side check; the same key restores Pro on another browser or machine.</li>
+        <li><strong>Activation key.</strong> After payment you receive an activation key (also shown on the Pro panel). The key encodes the Paddle transaction id, customer id, email and activation date and is stored <strong>only in your browser</strong> (<code>localStorage</code>). There is no account; the same key restores Pro offline on another browser or machine.</li>
+        <li><strong>Restoring by transaction id.</strong> If you lose the key, paste the <code>txn_…</code> transaction id from your Paddle receipt into <em>Restore</em> on the Pro panel. Our purchase-record service looks the id up in the purchase records Paddle delivers to us and re-issues your licence. It receives only the transaction id — never your project data. <em>Manage purchase &amp; receipts</em> opens the Paddle-hosted customer portal, where you can see receipts and invoices and update your billing details. Anyone who knows a transaction id can do the same, so treat it like the receipt it is.</li>
         <li><strong>Scope.</strong> A licence is for one person. You may activate it on the machines and browsers you personally use, including a work and a home computer. It may not be shared with colleagues, resold, sublicensed, transferred or published. Buying one licence for a team is not permitted — please buy one per engineer.</li>
-        <li><strong>Honour system.</strong> We do not enforce the one-person limit technically, because doing so would require an account and server-side tracking — exactly what StackLab is designed to avoid. We ask you to respect the licence terms; a team that buys a licence per engineer keeps this model possible.</li>
+        <li><strong>Honour system.</strong> We do not enforce the one-person limit technically: the purchase-record service only re-issues licences that were already bought — it does not count or limit activations, because that would require an account and server-side tracking — exactly what StackLab is designed to avoid. We ask you to respect the licence terms; a team that buys a licence per engineer keeps this model possible.</li>
         <li><strong>Updates.</strong> A licence covers the version you bought and any updates we choose to release during the lifetime of the product. We do not guarantee any future feature. If StackLab is ever discontinued, your browser copy keeps working for as long as you keep it.</li>
       </ul>
 

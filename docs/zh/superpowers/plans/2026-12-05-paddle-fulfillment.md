@@ -101,8 +101,9 @@
 ### Task 11: 法律文案与文档
 
 **Files:** `public/privacy/index.html`、`public/terms/index.html`、`public/refund-policy/index.html`、`public/welcome/index.html`、`README.md`、`docs/zh/ROADMAP.md`、新建 `docs/zh/FULFILLMENT.md`、spec §2.3/§2.6
-- [ ] 文案：购买记录（transaction id / customer id / email / 金额 / 状态）经签名 webhook 镜像到 Cloudflare D1；不存卡数据；"Last updated" 改 5 December 2026
-- [ ] `npm run build && npm run check:site` → 提交
+- [x] 文案：购买记录（transaction id / customer id / email / 金额 / 状态）经签名 webhook 镜像到 Cloudflare D1；不存卡数据；"Last updated" 改 5 December 2026
+- [x] `npm run build && npm run check:site` → 提交
+- [x] 计划外补充：FAQ 文案与购买记录 API 同步（Content.tsx L27/L71）+ 三处 spec 章节号注释修正 + FULFILLMENT 草稿顺序/日志说明修正
 
 ### Task 12: 全量验证 + 推送
 

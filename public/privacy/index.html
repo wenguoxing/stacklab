@@ -23,12 +23,12 @@
     </nav>
 
     <main>
-      <p class="legal-meta">Last updated: 30 November 2026</p>
+      <p class="legal-meta">Last updated: 5 December 2026</p>
       <h1>Privacy Policy</h1>
 
       <div class="legal-summary">
-        <p><strong>The short version.</strong> StackLab is a static web page. Your stack-up is computed and stored in your own browser; there is no StackLab server that receives it. We set no cookies, run no third-party analytics and have no user accounts.</p>
-        <p>Only two things ever leave your browser: (1) an anonymous event name such as <code>print</code>, sent to our own usage counter, and (2) the Paddle checkout overlay when you choose to buy Pro. Both are described below.</p>
+        <p><strong>The short version.</strong> StackLab is a static web page. Your stack-up is computed and stored in your own browser; there is no StackLab server that receives it. We set no cookies, run no third-party analytics and have no user accounts. The only server-side components we operate are an optional anonymous usage counter (section 3) and a small purchase-record API (section 4) that handles Paddle purchase records — neither ever receives your stack-up.</p>
+        <p>Three things ever leave your browser: (1) an anonymous event name such as <code>print</code>, sent to our own usage counter; (2) the Paddle checkout overlay when you choose to buy Pro; and (3) the Paddle transaction id from your receipt, sent to our purchase-record API only when you click <em>Restore</em> or <em>Manage purchase</em>. All three are described below.</p>
       </div>
 
       <h2>1. What stays in your browser</h2>
@@ -37,14 +37,14 @@
         <li><code>stacklab.project.v1</code> — your project: contributor rows, specification limits, Monte Carlo settings, project name, company and report notes.</li>
         <li><code>stacklab.pro.v1</code> — only if you bought Pro: the Paddle transaction id, Paddle customer id, the email you gave Paddle, and the activation date. This is what your activation key is built from.</li>
       </ul>
-      <p>This data never leaves your machine unless you deliberately click <em>Export JSON</em> (which saves a file) or print a report. Clearing your browser’s site data for stacklab removes both keys. We have no copy and cannot recover it.</p>
+      <p>This data never leaves your machine unless you deliberately click <em>Export JSON</em> (which saves a file) or print a report — with one exception: if you click <em>Restore</em> or <em>Manage purchase</em> on the Pro panel, the transaction id is sent to our purchase-record API (section 4). Clearing your browser’s site data for stacklab removes both keys. We keep no copy of your project and cannot recover it.</p>
 
       <h2>2. What we do not do</h2>
       <ul>
         <li>No cookies of any kind (session, persistent, functional or advertising).</li>
         <li>No third-party analytics or error reporting — no Google Analytics, Hotjar, Mixpanel, Sentry, Segment or similar.</li>
         <li>No user accounts, sign-up, email list or login.</li>
-        <li>No server-side storage of projects. The site is a set of static files; there is no application server.</li>
+        <li>No server-side storage of projects. The site is a set of static files with no application server for your data; the only server-side components are the optional anonymous counter (section 3), which stores a count per event name, and the purchase-record API (section 4), which stores Paddle purchase records. Neither ever receives project data.</li>
         <li>No tracking pixels, fingerprinting or cross-site identifiers.</li>
       </ul>
 
@@ -54,21 +54,23 @@
 
       <h2>4. Buying Pro (Paddle)</h2>
       <p>When you click <em>Buy Pro</em>, the page loads the Paddle checkout script from <code>cdn.paddle.com</code>. Paddle is an independent third party and acts as the <strong>merchant of record</strong>: it processes your payment and receives your card details, billing address and email address. <strong>We never see your card data.</strong> Paddle’s handling of your personal data is governed by its own <a href="https://www.paddle.com/legal/privacy" rel="noopener">privacy policy</a> and <a href="https://www.paddle.com/legal/terms" rel="noopener">terms</a>. The Paddle checkout overlay may set its own cookies; that is outside our control.</p>
-      <p>After a successful payment, Paddle’s JavaScript hands three values back to this page in your browser: the <strong>transaction id</strong>, the <strong>customer id</strong> and the <strong>email address</strong> you entered. These are stored only in your browser’s <code>localStorage</code> (see section 1) to generate your activation key. At the time of writing we do not operate a server-side licence registry, so these values are not sent to us by StackLab; Paddle itself keeps the transaction record as required by law. If we add server-side licence verification in the future, this page will be updated first.</p>
+      <p>After a successful payment, Paddle’s JavaScript hands three values back to this page in your browser: the <strong>transaction id</strong>, the <strong>customer id</strong> and the <strong>email address</strong> you entered. These are stored only in your browser’s <code>localStorage</code> (see section 1) to generate your activation key, so the key works offline and on another machine without any account. Paddle itself keeps the complete transaction record as required by law.</p>
+      <p><strong>Purchase-record mirror.</strong> So that you can recover a lost activation key, StackLab operates a small purchase-record API (a Cloudflare Worker with a Cloudflare D1 database). Paddle delivers each purchase-related event to that API over a signed webhook, and we mirror the <strong>purchase record</strong> it contains: the transaction id, customer id, email address, amount and currency, invoice number, and the status of the transaction and any subscription. We use it for two things only: to re-issue an activation key when you enter a transaction id under <em>Restore</em>, and to open your Paddle customer portal when you click <em>Manage purchase</em>. Like the counter, this API necessarily receives your IP address at the transport level; it uses it only for in-memory rate limiting and does not log or store it. <strong>We never receive or store card numbers.</strong> Paddle, as merchant of record, keeps the complete transaction record; our mirror is written only by Paddle’s events and never receives project data.</p>
 
       <h2>5. Hosting and processors</h2>
       <ul>
         <li><strong>GitHub Pages</strong> (GitHub, Inc.) serves the static files of this site. Like any web host, GitHub processes standard request logs (IP address, user agent, request path) for security and operations. See GitHub’s <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">privacy statement</a>.</li>
-        <li><strong>Cloudflare</strong> runs the optional anonymous counter described in section 3. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>.</li>
+        <li><strong>Cloudflare</strong> runs the optional anonymous counter described in section 3, and hosts the purchase-record API and its database described in section 4. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>.</li>
         <li><strong>Paddle</strong> processes payments as merchant of record (section 4).</li>
       </ul>
 
       <h2>6. Your choices</h2>
       <ul>
         <li>Delete your project and licence at any time by clearing this site’s data in your browser, or by using <em>Deactivate</em> on the Pro panel (removes the licence key only).</li>
+        <li>Keep your activation key somewhere safe — it restores Pro without contacting us.</li>
         <li>Do not want the checkout script loaded? Simply never click <em>Buy Pro</em> — the Paddle script is not loaded until you do.</li>
         <li>Do not want the usage counter? Block it with a content-blocking extension, or get in touch and we will tell you the exact hostname to block. An opt-out toggle is on our list.</li>
-        <li>Under the GDPR, UK GDPR, CCPA and similar laws you may have rights to access, correct or delete personal data. Because we store none of your project data, the only personal data we could conceivably hold is a support email you send us — write to the address below and we will delete it.</li>
+        <li>Under the GDPR, UK GDPR, CCPA and similar laws you may have rights to access, correct or delete personal data. Because we store none of your project data, the personal data we hold is limited to the purchase record mirrored from Paddle (section 4) and any support email you send us. You can view and correct your billing details yourself in the Paddle customer portal (<em>Manage purchase</em> on the Pro panel), or write to the address below for a copy or deletion. Deleting your purchase record also means we can no longer re-issue an activation key for that transaction.</li>
       </ul>
 
       <h2>7. Children</h2>

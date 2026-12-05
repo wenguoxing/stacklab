@@ -1,5 +1,5 @@
 /**
- * Paddle customer portal session (docs/zh/superpowers/specs/2026-12-05-paddle-fulfillment-design.md §2.5).
+ * Paddle customer portal session (docs/zh/superpowers/specs/2026-12-05-paddle-fulfillment-design.md §2.7).
  *
  * There is no login: the holder of a granting transaction id is the buyer. The
  * customer id is resolved server-side from the D1 mirror — the browser never

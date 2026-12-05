@@ -80,7 +80,7 @@ The calculator is identical in both tiers — every method and every feature is 
 | Price | $0 | $49, one-time, per engineer — no subscription |
 | Refund | — | 14 days, email us — [policy](https://wenguoxing.github.io/stacklab/refund-policy/) |
 
-**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no phone-home: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`. Unconfigured local development shows an email fallback; production deployment fails `check:paddle` instead of shipping a broken checkout. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/) · refunds: [Refund Policy](https://wenguoxing.github.io/stacklab/refund-policy/).
+**Pro licence.** One licence per engineer. You may activate it on the machines and browsers you personally use, including a work and a home computer; it may not be shared with colleagues, resold, sublicensed, transferred or published — teams buy one per engineer. There is no account and no activation check: activation is an honour-system key stored in your browser, and **Deactivate** frees it for another machine. If you lose the key, **Restore** accepts the `txn_…` transaction id from your Paddle receipt and re-issues the licence through an optional purchase-record API (Cloudflare Worker + D1 in `workers/api/`, filled from Paddle's signed webhooks), and **Manage purchase & receipts** opens the Paddle customer portal; both are hidden until `VITE_API_ENDPOINT` is configured. Payment is processed by Paddle (merchant of record). When Paddle's build-time variables are configured, the Buy button opens Paddle's one-page overlay checkout and returns to `/welcome/`. Unconfigured local development shows an email fallback; production deployment fails `check:paddle` instead of shipping a broken checkout. Full terms: [Terms of Service](https://wenguoxing.github.io/stacklab/terms/) · refunds: [Refund Policy](https://wenguoxing.github.io/stacklab/refund-policy/).
 
 ## Quick start
 
@@ -112,12 +112,13 @@ All settings are Vite environment variables and end up in the browser bundle —
 | `VITE_PADDLE_CLIENT_TOKEN` | Paddle client token (public by design). Production requires a `live_` token; sandbox requires a `test_` token |
 | `VITE_PADDLE_PRICE_ID` | Paddle price id for the Pro licence |
 | `VITE_METRICS_ENDPOINT` | Optional first-party anonymous event counter (Cloudflare Worker in `workers/counter/`); empty means nothing is sent |
+| `VITE_API_ENDPOINT` | Optional purchase-record API (Cloudflare Worker + D1 in `workers/api/`): lets Pro buyers restore by Paddle transaction id and open the customer portal. Bare origin only; empty hides both features |
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: `npm ci` → tests → `check:paddle` → build → `check:site` → GitHub Pages. Copy `.env.example` to `.env.local` for local checkout testing; its site URL points at localhost.
+Pushing to `main` runs `.github/workflows/deploy.yml`: `npm ci` → tests → `check:paddle` → build → `check:site` → GitHub Pages. The API worker is deployed separately, on demand, by `.github/workflows/deploy-worker.yml` (manual; needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`); see [docs/zh/FULFILLMENT.md](docs/zh/FULFILLMENT.md). Copy `.env.example` to `.env.local` for local checkout testing; its site URL points at localhost.
 
 ## Privacy
 
-StackLab is a static page. The stack-up, the Monte Carlo run and the report are computed in your browser; the project lives in `localStorage` and leaves the machine only when you click Export JSON. There are no cookies, no third-party analytics and no account. If the optional counter is configured, the only thing ever sent is an anonymous event name (for example `print`), never a project value. Details: [Privacy Policy](https://wenguoxing.github.io/stacklab/privacy/).
+StackLab is a static page. The stack-up, the Monte Carlo run and the report are computed in your browser; the project lives in `localStorage` and leaves the machine only when you click Export JSON. There are no cookies, no third-party analytics and no account. If the optional counter is configured, the only thing ever sent is an anonymous event name (for example `print`), never a project value. If the optional purchase-record API is configured, one more value can be sent: the Paddle transaction id from your receipt, and only when you click **Restore** or **Manage purchase**; purchase records (no card data) are mirrored from Paddle's signed webhooks into Cloudflare D1. Details: [Privacy Policy](https://wenguoxing.github.io/stacklab/privacy/).
 
 ## Assumptions & limitations
 
@@ -148,3 +149,4 @@ The full text is in [LICENSE](LICENSE).
 |---|---|---|
 | This README | English | Product overview: features, methods, tiers, quick start |
 | [`docs/zh/`](docs/zh/) | 中文 | Planning and operations notes — why StackLab exists, product decisions, pricing, roadmap, SEO, metrics and the math behind the three methods. Working documents, not commitments. |
+| [`docs/zh/FULFILLMENT.md`](docs/zh/FULFILLMENT.md) | 中文 | Purchase-record API (webhook → D1 → licence / portal): architecture, contracts, runbook |

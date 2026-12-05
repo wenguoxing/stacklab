@@ -1,6 +1,6 @@
 /**
  * Licence resolution: a Paddle transaction id (`txn_…`) is the bearer credential
- * that unlocks Pro (docs/zh/superpowers/specs/2026-12-05-paddle-fulfillment-design.md §2.4).
+ * that unlocks Pro (docs/zh/superpowers/specs/2026-12-05-paddle-fulfillment-design.md §2.2).
  *
  * The id never leaves the buyer's browser except to call `/api/licence`, and the
  * decision is made purely from the D1 mirror — no Paddle API call on this path:

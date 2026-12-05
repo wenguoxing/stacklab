@@ -6,6 +6,8 @@
 > **2026-12-03 更新**：部署平台原计划 Cloudflare Pages，决策 8-4 改为 **GitHub Pages（Actions）**；Cloudflare 只保留 Worker + KV 做匿名事件计数（`METRICS.md` §5）。Paddle 已建 live 产品 / 一次性价格，代码改为官方 `@paddle/paddle-js` 一页式 overlay，生产 Actions 配置已写入仓库。阶段 C 剩下的是 Paddle live 后台完成 onboarding / 域名审批后，用浏览器确认 overlay 展示 $49；不做真实扣款。
 >
 > **2026-12-04 更新**：Paddle 审核邮件反馈两点：① 说 `https://wenguoxing.github.io/` 不存在 —— 审的是裸域名（404），实际站点在 `/stacklab/`，需在 Paddle 后台把网站 URL 改掉并重新提交审核；② 要求网站能链接到 ToS / Privacy / **Refund Policy** 三份文件 → 已补独立 `/refund-policy/` 页，首页页脚、法务页页脚、Pro 面板、README 全部互链。
+>
+> **2026-12-05 更新**：履约层（Paddle onboarding 第 3 步）代码完成 —— `workers/api/`（Cloudflare Worker + D1）：签名 webhook 验签 → 镜像 customers / subscriptions / transactions（幂等 + 乱序容忍）→ 按 `txn_…` 重发激活码 → Paddle 客户门户；ProPanel 已接 Restore / Manage purchase，法务页与 README 已同步。待用户：创建 D1、设 secret、部署 Worker、建 Notifications destination、配置 `VITE_API_ENDPOINT`。详见 `FULFILLMENT.md`。
 
 ## 1. 总览
 
@@ -13,7 +15,7 @@
 |---|---|---|---|---|---|
 | A | W1–W2 | 打磨 + 上线 | 域名、隐私页、三浏览器打印、Search Console | 42 h | 隐私 / 条款 / OG / 占位符 / GitHub 公开仓库 / Pages 上线 ✅（2026-11-30）；待：Firefox / Safari 打印、GSC、手机端走查 |
 | B | W3–W5 | 内容引擎 | 3 篇主文 + 6 条短帖、OG 图、内链 | 63 h | 未开始 |
-| C | W6–W8 | Pro + 支付 | 无水印 PDF、Paddle live 结账、定价入口 | 63 h | 代码完成（水印、Pro 面板、官方 Paddle SDK、条款）；Actions 配置完成；待：Paddle 后台审核、部署后 live overlay 验证 |
+| C | W6–W8 | Pro + 支付 | 无水印 PDF、Paddle live 结账、定价入口 | 63 h | 代码完成（水印、Pro 面板、官方 Paddle SDK、条款）；Actions 配置完成；待：Paddle 后台审核、部署后 live overlay 验证；履约层代码完成，待 Cloudflare 部署 |
 | D | W9–W12 | 分发 + 评估 | 3 篇主文、Show HN、YouTube、W10 go/no-go | 84 h | 未开始 |
 
 ## 2. 每周 21 小时怎么分
@@ -51,7 +53,7 @@
 
 每篇：1500–2500 词、1 个可复算算例、内链到 `/`、发布后发 2 条短帖。写完的判据是"一个刚入行的质量工程师能照着算出来"，不是"SEO 分数"。
 
-## 5. W6–W8：Pro 与支付（代码已完成，待账号与上线）
+## 5. W6–W8：Pro 与支付（代码已完成，待账号、审核与 Cloudflare 部署）
 
 **Pro 功能（只做三件）：**
 
@@ -68,6 +70,7 @@
 3. ✅ 联系邮箱 `wenguoxing@hotmail.com`（隐私页、条款页、ProPanel 未配置 Paddle 时的邮件入口）
 4. ☐ 部署后用浏览器确认 Buy Pro 打开 Paddle overlay 并显示 $49，不进行真实扣款
 5. ☐ Paddle 后台：把网站 URL 从 `https://wenguoxing.github.io/` 改为 `https://wenguoxing.github.io/stacklab/`（审核邮件说"网站不存在"是因为审的是裸域名），重新提交审核，回复邮件附三份政策链接；审核通过后重试 `PATCH /settings/checkout-url`，再用浏览器确认 live overlay 显示 $49
+6. ✅ 履约层（2026-12-05）：`workers/api/` Worker + D1（webhook 验签镜像 → `/api/licence` 重发激活码 → `/api/account/portal` 客户门户），ProPanel 接入 Restore / Manage purchase，手动 deploy workflow `deploy-worker.yml`。☐ 待：D1 创建、secret、部署、Notifications destination（见 `FULFILLMENT.md` §5）
 
 香港公司 + Stripe 放到**有稳定收入之后**（首年固定成本约 HK$6,000–12,000，待核实），W8 时根据收入决定要不要启动。
 

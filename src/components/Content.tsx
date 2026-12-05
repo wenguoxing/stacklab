@@ -24,7 +24,7 @@ const EXAMPLES: Example[] = PRESETS.map((p) => {
 const FAQ: ReadonlyArray<readonly [string, string]> = [
   [
     'Does my data leave my browser?',
-    'No. StackLab is a static page: the stack-up, the Monte Carlo run and the PDF report are all computed locally. Your project is kept in your browser’s localStorage and only leaves the machine when you click Export JSON. There are no cookies, no third-party analytics and no account — the only thing ever sent is an anonymous event name (for example “print” or “pro_checkout”), never any project data.',
+    'No. StackLab is a static page: the stack-up, the Monte Carlo run and the PDF report are all computed locally. Your project is kept in your browser’s localStorage and only leaves the machine when you click Export JSON. There are no cookies, no third-party analytics and no account — at most three things ever leave the machine, and never any project data: an anonymous event name (for example “print” or “pro_checkout”); the details you type into Paddle’s checkout when you choose to buy Pro, which go to Paddle; and, only when you click Restore or Manage purchase, the Paddle transaction id from your receipt, which goes to our own purchase-record API.',
   ],
   [
     'Worst case or RSS — which one should I report?',
@@ -68,7 +68,7 @@ const FAQ: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     'How does the Pro licence work?',
-    'Your activation key is stored only in your browser (localStorage) — there is no account and no server-side check. Enter the same key on any other machine to restore Pro. We rely on an honour system: one licence per engineer, please. Lost your key? Forward your Paddle receipt and we will re-issue it.',
+    'Your licence is stored only in your browser (localStorage) — there is no account. An activation key restores Pro offline, with no server-side check; or enter the transaction id (txn_…) from your Paddle receipt to restore Pro on any machine, checked against our purchase-record mirror. We rely on an honour system: one licence per engineer, please. Lost either? Forward your Paddle receipt and we will re-issue it.',
   ],
   [
     'Is there an API or a Python library?',
