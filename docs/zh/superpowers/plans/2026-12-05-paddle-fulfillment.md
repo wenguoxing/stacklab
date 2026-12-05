@@ -107,5 +107,5 @@
 
 ### Task 12: 全量验证 + 推送
 
-- [ ] `npm test`、`npm run build`、`npm run check:paddle`、`npm run check:site`
-- [ ] `git push origin main`；回复用户：手动步骤（D1 创建、secret、deploy、Notifications destination、域名）、密钥轮换提醒
+- [x] `npm test`、`npm run build`、`npm run check:paddle`、`npm run check:site`
+- [x] `git push origin main`；回复用户：手动步骤（D1 创建、secret、deploy、Notifications destination、域名）、密钥轮换提醒
