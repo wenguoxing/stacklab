@@ -42,7 +42,8 @@ export default defineConfig(({ command }) => ({
   // Relative base so the same build works under https://<user>.github.io/<repo>/.
   base: command === 'build' ? './' : '/',
   plugins: [react(), siteFilesPlugin()],
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  // workers/api tests use node:sqlite as a D1 stand-in, so they need the node environment too.
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'workers/api/**/*.test.ts'] },
   // No source maps in the deployed artifact: the repo is public (nothing to hide),
   // nothing consumes .map files, and they would only inflate the Pages upload.
   build: { target: 'es2022', sourcemap: false },
