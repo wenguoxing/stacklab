@@ -69,9 +69,9 @@
 ### Task 6: 限流 + 路由
 
 **Files:** `workers/api/src/ratelimit.ts`、`workers/api/src/index.ts`、`workers/api/test/ratelimit.test.ts`、`workers/api/test/index.test.ts`
-- [ ] 测试：`rateLimit` 超限返回 `retryAfter`、窗口过期恢复、`resetRateLimiter`
-- [ ] 测试路由：`GET /healthz`；webhook 无签名 / 坏签名 → 400，合法签名 → 200 且落库，缺配置 → 500 `server_misconfigured` 只含变量名；`/api/*` CORS：无 Origin 放行、非白名单 403、OPTIONS 204 带回显 Origin；`POST /api/licence` 端到端（先 webhook 再换 licence）；portal 502；404 / 405(Allow)；第 11 次 licence 请求 429 + `Retry-After`
-- [ ] 红 → 实现 → 绿 → 提交
+- [x] 测试：`rateLimit` 超限返回 `retryAfter`、窗口过期恢复、`resetRateLimiter`
+- [x] 测试路由：`GET /healthz`；webhook 无签名 / 坏签名 → 400，合法签名 → 200 且落库，缺配置 → 500 `server_misconfigured` 只含变量名；`/api/*` CORS：无 Origin 放行、非白名单 403、OPTIONS 204 带回显 Origin；`POST /api/licence` 端到端（先 webhook 再换 licence）；portal 502；404 / 405(Allow)；第 11 次 licence 请求 429 + `Retry-After`
+- [x] 红 → 实现 → 绿 → 提交
 
 ### Task 7: 部署骨架
 
