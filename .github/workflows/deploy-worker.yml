@@ -1,0 +1,30 @@
+# Deploys the purchase-record API (webhook receiver, licence lookup, customer portal)
+# to Cloudflare Workers. Manual only: run it after the Pages workflow is green.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   - token with "Edit Cloudflare Workers" + D1 permissions
+#   CLOUDFLARE_ACCOUNT_ID  - Dashboard right sidebar > Account ID
+name: Deploy API worker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/api

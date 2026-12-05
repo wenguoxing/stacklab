@@ -76,8 +76,8 @@
 ### Task 7: 部署骨架
 
 **Files:** `workers/api/wrangler.toml`、`workers/api/.dev.vars.example`、`.gitignore`（`.dev.vars`）、`.github/workflows/deploy-worker.yml`
-- [ ] 写配置与 workflow（`workflow_dispatch`，`cloudflare/wrangler-action@v3`，secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`）
-- [ ] `npx wrangler deploy --dry-run --outdir ../../.smoke/worker`（在 `workers/api/`）→ 产物存在 → 提交
+- [x] 写配置与 workflow（`workflow_dispatch`，`cloudflare/wrangler-action@v3`，secrets `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`）
+- [x] `npx wrangler deploy --dry-run --outdir ../../.smoke/worker`（在 `workers/api/`）→ 产物存在 → 提交
 
 ### Task 8: 前端 API 客户端
 

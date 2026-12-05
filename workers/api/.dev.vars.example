@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npx wrangler dev`. .dev.vars is git-ignored.
+# PADDLE_ENV and ALLOWED_ORIGIN come from wrangler.toml [vars].
+
+# Server-side API key (Settings > Authentication > API keys). Never ship it to the browser.
+PADDLE_API_KEY=
+# Webhook notification SIGNING SECRET (Developer > Notifications > your destination).
+PADDLE_NOTIFICATION_WEBHOOK_SECRET=

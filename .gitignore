@@ -9,3 +9,4 @@ coverage
 !.vscode/extensions.json
 .smoke
 .wrangler
+.dev.vars

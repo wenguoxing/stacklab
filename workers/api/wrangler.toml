@@ -1,0 +1,23 @@
+# StackLab purchase-record API (Cloudflare Worker).
+# Deploy: `npx wrangler deploy` from this directory. Secrets are set with
+# `npx wrangler secret put <NAME>` and never live in this file.
+
+name = "stacklab-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+# No nodejs_compat: wrangler resolves @paddle/paddle-node-sdk to its edge build
+# (WebCrypto HMAC), so nothing in the bundle imports node:crypto.
+
+[vars]
+# "production" or "sandbox". Must match the API key prefix (pdl_live_ / pdl_test_).
+PADDLE_ENV = "production"
+# Origin allowed to call /api/* from the browser (comma-separated for more).
+ALLOWED_ORIGIN = "https://wenguoxing.github.io"
+# Optional: days a past_due subscription keeps paid access (0-90, default 7).
+# PAST_DUE_GRACE_DAYS = "7"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "stacklab-db"
+# From `npx wrangler d1 create stacklab-db` (Dashboard > Storage & Databases > D1).
+database_id = "<PASTE_D1_DATABASE_ID_HERE>"
