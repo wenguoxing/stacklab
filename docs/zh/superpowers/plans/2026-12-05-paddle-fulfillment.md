@@ -56,8 +56,8 @@
 
 **Files:** `workers/api/src/webhooks.ts`、`workers/api/test/webhooks.test.ts`
 **Interfaces:** `handleVerifiedEvent(event, {db}) → {handled, reason?}`
-- [ ] 测试（真实 SDK `unmarshal` + WebCrypto HMAC 签名）：`subscription.created` 写 subscriptions；`subscription.activated` / `subscription.canceled` 更新状态且 `scheduled_change_action` 落库；`transaction.completed` 写 transactions（grand_total 来自 `details.totals.grand_total`）；`customer_id:null` 的 transaction → `handled:false`；`customer.updated` 写 customers；`product.updated` → `handled:false`
-- [ ] 红 → 实现 instanceof 分派 → 绿 → 提交
+- [x] 测试（真实 SDK `unmarshal` + WebCrypto HMAC 签名）：`subscription.created` 写 subscriptions；`subscription.activated` / `subscription.canceled` 更新状态且 `scheduled_change_action` 落库；`transaction.completed` 写 transactions（grand_total 来自 `details.totals.grand_total`）；`customer_id:null` 的 transaction → `handled:false`；`customer.updated` 写 customers；`product.updated` → `handled:false`
+- [x] 红 → 实现 instanceof 分派 → 绿 → 提交
 
 ### Task 5: Licence + Portal
 

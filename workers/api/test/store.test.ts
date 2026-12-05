@@ -195,6 +195,30 @@ describe('store — mirroring Paddle state into D1', () => {
     expect(pending?.subscription_id).toBe('sub_monthly');
   });
 
+  it('a later subscription event without items keeps the last known price and product', async () => {
+    const db = new FakeD1();
+    await upsertSubscription(db, subscription());
+
+    // Events like subscription.canceled may carry an empty `items` array; status must
+    // still update while price_id / product_id fall back to the stored values.
+    await expect(
+      upsertSubscription(
+        db,
+        subscription({ status: 'canceled', priceId: '', productId: '', updatedAt: T2 }),
+      ),
+    ).resolves.toBe(true);
+
+    expect(await getSubscription(db, 'sub_monthly')).toMatchObject({
+      status: 'canceled',
+      price_id: 'pri_01m8wywd2b5wrren3x5d6z7kpa',
+      product_id: 'pro_01m8wxfv9n2jd288qzve07xc7m',
+      updated_at: T2,
+    });
+
+    // A first-ever write with no items stores empty strings (nothing to fall back to).
+    await upsertSubscription(db, subscription({ subscriptionId: 'sub_bare', priceId: '', productId: '' }));
+    expect(await getSubscription(db, 'sub_bare')).toMatchObject({ price_id: '', product_id: '' });
+  });
   it('getters return null for unknown ids', async () => {
     const db = new FakeD1();
     expect(await getCustomer(db, 'ctm_nope')).toBeNull();

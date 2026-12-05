@@ -155,8 +155,8 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT(subscription_id) DO UPDATE SET
   customer_id             = excluded.customer_id,
   status                  = excluded.status,
-  price_id                = excluded.price_id,
-  product_id              = excluded.product_id,
+  price_id                = CASE WHEN excluded.price_id = '' THEN subscriptions.price_id ELSE excluded.price_id END,
+  product_id              = CASE WHEN excluded.product_id = '' THEN subscriptions.product_id ELSE excluded.product_id END,
   scheduled_change_action = excluded.scheduled_change_action,
   scheduled_change_at     = excluded.scheduled_change_at,
   currency_code           = excluded.currency_code,
