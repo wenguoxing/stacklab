@@ -42,8 +42,8 @@
 ### Task 2: 访问判定
 
 **Files:** `workers/api/src/access.ts`、`workers/api/test/access.test.ts`
-- [ ] 测试：active/trialing true；past_due 第 7 天 true、第 8 天 false；canceled/paused/未知 false；`updatedAt` 不可解析 false
-- [ ] 红 → 实现 `grantsPaidAccess(status, updatedAt, now = new Date(), graceDays = 7)` → 绿 → 提交
+- [x] 测试：active/trialing true；past_due 第 7 天 true、第 8 天 false；canceled/paused/未知 false；`updatedAt` 不可解析 false
+- [x] 红 → 实现 `grantsPaidAccess(status, updatedAt, now = new Date(), graceDays = 7)` → 绿 → 提交
 
 ### Task 3: D1 镜像
 
