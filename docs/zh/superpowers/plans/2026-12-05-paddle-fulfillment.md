@@ -63,8 +63,8 @@
 
 **Files:** `workers/api/src/licence.ts`、`workers/api/src/portal.ts`、`workers/api/test/licence.test.ts`、`workers/api/test/portal.test.ts`
 **Interfaces:** `ApiError(status, message)`；`resolveLicence(db, txn, {now, graceDays}) → {tx, customerId, email, at, subscriptionId}`；`createPortalUrl(paddle, db, txn, opts) → string`
-- [ ] 测试：txn 格式错 → 400；未知 → 404；completed → `at` 取 `updated_at` 日期；非 completed 但订阅 active/past_due 宽限内 → 通过，canceled → 404；portal 用服务端解析的 customerId 调 `customerPortalSessions.create`，Paddle 抛错或返回非 https → 502
-- [ ] 红 → 实现 → 绿 → 提交
+- [x] 测试：txn 格式错 → 400；未知 → 404；completed → `at` 取 `updated_at` 日期；非 completed 但订阅 active/past_due 宽限内 → 通过，canceled → 404；portal 用服务端解析的 customerId 调 `customerPortalSessions.create`，Paddle 抛错或返回非 https → 502
+- [x] 红 → 实现 → 绿 → 提交
 
 ### Task 6: 限流 + 路由
 
