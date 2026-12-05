@@ -49,8 +49,8 @@
 
 **Files:** `workers/api/src/store.ts`、`workers/api/test/store.test.ts`
 **Interfaces:** `upsertCustomer/upsertSubscription/upsertTransaction(db, record)`、`getTransaction/getSubscription/getCustomer(db, id)`
-- [ ] 测试：首次写入；重放无变化；旧事件晚到不覆盖；subscription 先于 customer 到达 → 占位 customer 行 + 外键满足；之后 `customer.created` 把 email 填入占位行
-- [ ] 红 → 实现（`INSERT … ON CONFLICT DO UPDATE … WHERE excluded.updated_at >= t.updated_at`，占位 `INSERT OR IGNORE`，`db.batch()`）→ 绿 → 提交
+- [x] 测试：首次写入；重放无变化；旧事件晚到不覆盖；subscription 先于 customer 到达 → 占位 customer 行 + 外键满足；之后 `customer.created` 把 email 填入占位行
+- [x] 红 → 实现（`INSERT … ON CONFLICT DO UPDATE … WHERE excluded.updated_at >= t.updated_at`，占位 `INSERT OR IGNORE`，`db.batch()`）→ 绿 → 提交
 
 ### Task 4: Webhook 分派
 
