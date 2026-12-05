@@ -94,8 +94,9 @@
 
 ### Task 10: 环境变量与 CI
 
-**Files:** `.env.example`、`.env`、`.github/workflows/deploy.yml`（Build env 加 `VITE_API_ENDPOINT: ${{ vars.VITE_API_ENDPOINT }}`）
-- [ ] 更新 → `npm run check:paddle`（用 `.env.local` 的值）/ `npm run build` → 提交
+**Files:** `.env.example`、`.env`、`.github/workflows/deploy.yml`（Build env 加 `VITE_API_ENDPOINT: ${{ vars.VITE_API_ENDPOINT }}`）、`scripts/check-paddle-config.mjs`
+- [x] 更新 → `npm run check:paddle`（用 `.env.local` 的值）/ `npm run build` → 提交
+- [x] 计划外补充：`check:paddle` 守卫 `VITE_API_ENDPOINT`——非空时必须是裸 origin（https，或 loopback http；无凭据/路径/查询/片段），否则构建失败；此前 `getApiEndpoint()` 对拼错的值会静默返回 null，功能悄悄消失。已验证 8 种取值 + CI 空值（`""` 覆盖 `.env`）下 `vite build` 产物为 `"".trim()` → `return null`
 
 ### Task 11: 法律文案与文档
 
