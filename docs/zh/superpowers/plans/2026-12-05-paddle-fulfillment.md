@@ -89,8 +89,8 @@
 ### Task 9: ProPanel 接入
 
 **Files:** `src/components/ProPanel.tsx`、`src/lib/pro.ts`（头注释）
-- [ ] `restore` 改 async：`txn_` 开头走 `fetchLicence`，否则原激活码；busy 态；Pro 态新增 "Manage purchase & receipts"（仅 API 已配置且 `pro.tx` 为 `txn_`）；去掉 "no server check / no data collection" 文案
-- [ ] `npm run build` 通过 → 提交
+- [x] `restore` 改 async：`txn_` 开头走 `fetchLicence`，否则原激活码；busy 态；Pro 态新增 "Manage purchase & receipts"（仅 API 已配置且 `pro.tx` 为 `txn_`）；去掉 "no server check / no data collection" 文案
+- [x] `npm run build` 通过 → 提交
 
 ### Task 10: 环境变量与 CI
 

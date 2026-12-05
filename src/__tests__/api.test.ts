@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { ApiError, createPortalUrl, fetchLicence, getApiEndpoint } from '../lib/api';
+import { ApiError, createPortalUrl, describeApiError, fetchLicence, getApiEndpoint } from '../lib/api';
+import { SUPPORT_EMAIL } from '../lib/site';
 
 const OK_LICENCE = {
   ok: true,
@@ -167,5 +168,31 @@ describe('ApiError', () => {
 
     const custom = new ApiError(0, 'offline');
     expect(custom.message).toBe('offline');
+  });
+});
+
+describe('describeApiError', () => {
+  it('maps the statuses the ProPanel can act on to specific guidance', () => {
+    expect(describeApiError(new ApiError(404))).toMatch(/No active purchase.*transaction id.*Paddle receipt/);
+    expect(describeApiError(new ApiError(404))).toContain(SUPPORT_EMAIL);
+    expect(describeApiError(new ApiError(429))).toMatch(/Too many attempts/);
+    expect(describeApiError(new ApiError(502))).toMatch(/portal/i);
+    expect(describeApiError(new ApiError(0))).toMatch(/Could not reach/);
+  });
+
+  it('falls back to a generic message that never echoes server or network text', () => {
+    const leaked = 'pdl_live_secret internal detail from the server';
+    // Every path — including the specific ones — must stay silent about what the server or network said.
+    for (const err of [new ApiError(500, leaked), new ApiError(403, leaked), new ApiError(0, leaked), new ApiError(404, leaked), new ApiError(429, leaked), new ApiError(502, leaked), new Error(leaked), 'boom', null, undefined]) {
+      const msg = describeApiError(err);
+      expect(msg).not.toContain('pdl_live_secret');
+      expect(msg).not.toContain('internal detail');
+      expect(msg).not.toContain('boom');
+    }
+    // Unknown statuses and non-ApiError values share one generic message that points at support.
+    for (const err of [new ApiError(500, leaked), new ApiError(403, leaked), new Error(leaked), 'boom', null, undefined]) {
+      expect(describeApiError(err)).toContain(SUPPORT_EMAIL);
+    }
+    expect(describeApiError(new ApiError(500, leaked))).toBe(describeApiError(new Error(leaked)));
   });
 });

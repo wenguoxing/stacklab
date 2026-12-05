@@ -8,6 +8,7 @@
  * every server-backed feature is disabled and the tool works exactly as before.
  */
 import type { ProLicense } from './pro';
+import { SUPPORT_EMAIL } from './site';
 
 const TXN_PATTERN = /^txn_[A-Za-z0-9]{6,80}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -80,6 +81,23 @@ function invalidResponse(): ApiError {
   return new ApiError(0, 'The purchase-record service returned an unexpected response.');
 }
 
+/**
+ * Turns a failed purchase-record call into one short, user-facing sentence.
+ * Only the status code is trusted: nothing the server or the network layer said
+ * is ever echoed into the page, so internal details cannot leak through it.
+ */
+export function describeApiError(err: unknown): string {
+  const support = `email ${SUPPORT_EMAIL}`;
+  if (err instanceof ApiError) {
+    if (err.status === 404) {
+      return `No active purchase was found for that transaction id. Check it against your Paddle receipt, or ${support}.`;
+    }
+    if (err.status === 429) return 'Too many attempts — wait a minute and try again.';
+    if (err.status === 502) return `Paddle's customer portal is not answering right now. Try again in a few minutes, or ${support}.`;
+    if (err.status === 0) return 'Could not reach the purchase-record service. Check your connection and try again.';
+  }
+  return `The purchase-record service could not process that request. Please try again later, or ${support}.`;
+}
 /**
  * Resolves a transaction id (from a receipt or an activation key) into the
  * licence the server has on record for it. Rejects with ApiError(404) when the

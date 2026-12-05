@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { track } from '../lib/metrics';
 import { SUPPORT_EMAIL, asset } from '../lib/site';
 import { isPaddleConfigured, openCheckout } from '../lib/paddle';
+import { createPortalUrl, describeApiError, fetchLicence, getApiEndpoint } from '../lib/api';
 import { encodeActivationKey, parseActivationKey, today, type ProLicense } from '../lib/pro';
 
 interface ProPanelProps {
@@ -13,16 +14,25 @@ interface ProPanelProps {
 interface Status {
   kind: 'error' | 'ok';
   text: string;
+  /** Shown as a link after the text (used when the browser blocks the portal pop-up). */
+  href?: string;
+  linkText?: string;
 }
+
+/** Evaluates once: the API endpoint is baked in at build time, so it cannot change while the page is open. */
+const apiReady = getApiEndpoint() !== null;
 
 /**
  * Pro tier: the pitch on the left, the licence panel on the right. Buying opens
  * the Paddle overlay; the `checkout.completed` event is turned into a licence
- * (transaction id) and stored locally. No account, no server.
+ * (transaction id) and stored locally. There is no account. An activation key
+ * restores Pro offline; a bare transaction id (txn_…) goes through the
+ * first-party purchase-record API when VITE_API_ENDPOINT is configured.
  */
 export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
   const [key, setKey] = useState('');
   const [status, setStatus] = useState<Status | null>(null);
+  const [busy, setBusy] = useState(false);
   const keyRef = useRef<HTMLInputElement>(null);
   const keyText = pro ? encodeActivationKey(pro) : '';
   const paddleReady = isPaddleConfigured();
@@ -42,13 +52,41 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
     track('pro_checkout');
   };
 
-  const restore = () => {
+  /** Accepts an activation key (offline) or a Paddle transaction id (server lookup). */
+  const restore = async () => {
+    const input = key.trim();
+    setStatus(null);
+    if (!input) {
+      setStatus({ kind: 'error', text: 'Paste your activation key or the transaction id (txn_…) from your Paddle receipt.' });
+      return;
+    }
+    if (!input.startsWith('txn_')) {
+      try {
+        onActivated({ ...parseActivationKey(input), at: today() });
+        setKey('');
+        setStatus({ kind: 'ok', text: 'Pro restored on this browser.' });
+      } catch (err) {
+        setStatus({ kind: 'error', text: err instanceof Error ? err.message : 'That activation key is not valid.' });
+      }
+      return;
+    }
+    if (!apiReady) {
+      setStatus({
+        kind: 'error',
+        text: `Restoring by transaction id is not available yet — use your activation key, or email ${SUPPORT_EMAIL} with your receipt.`,
+      });
+      return;
+    }
+    setBusy(true);
     try {
-      onActivated({ ...parseActivationKey(key), at: today() });
+      const l = await fetchLicence(input);
+      onActivated(l);
       setKey('');
       setStatus({ kind: 'ok', text: 'Pro restored on this browser.' });
     } catch (err) {
-      setStatus({ kind: 'error', text: err instanceof Error ? err.message : 'That activation key is not valid.' });
+      setStatus({ kind: 'error', text: describeApiError(err) });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -66,6 +104,29 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
           ? { kind: 'ok', text: 'Activation key copied — keep it somewhere safe.' }
           : { kind: 'error', text: 'Could not copy automatically — the key is selected, press Ctrl+C.' },
       );
+    }
+  };
+
+  /** Paddle-hosted customer portal: the server resolves the customer id from the stored transaction id. */
+  const manage = async () => {
+    if (!pro || !pro.tx.startsWith('txn_')) return;
+    // Open the tab inside the click gesture (browsers block window.open after an await),
+    // then navigate it once the server has answered. The portal is cross-origin, so cut the opener.
+    const popup = window.open('', '_blank');
+    if (popup) popup.opener = null;
+    setBusy(true);
+    try {
+      const url = await createPortalUrl(pro.tx);
+      if (popup && !popup.closed) {
+        popup.location.replace(url);
+      } else {
+        setStatus({ kind: 'ok', text: 'Your browser blocked the new tab.', href: url, linkText: 'Open the customer portal' });
+      }
+    } catch (err) {
+      popup?.close();
+      setStatus({ kind: 'error', text: describeApiError(err) });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -98,7 +159,7 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
               <li>Company name and report notes in the header</li>
               <li>Activation key works on every machine you use</li>
               <li>14-day money-back guarantee · <a href={asset('refund-policy/')}>Refund policy</a></li>
-              <li>No subscription, no expiry, no data collection</li>
+              <li>No subscription, no expiry, no sign-in</li>
             </ul>
           </div>
 
@@ -132,10 +193,16 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
                   </div>
                   <p className="pro-hint">
                     This is your activation key — keep it. It lives only in this browser; enter it on any other
-                    machine to restore Pro. There is no account and no server check.
+                    machine to restore Pro, or enter the transaction id (txn_…) from your Paddle receipt. There is no
+                    account to sign into.
                   </p>
                   <div className="pro-actions">
-                    <button type="button" className="btn btn-sm btn-ghost" onClick={deactivate}>
+                    {apiReady && pro.tx.startsWith('txn_') && (
+                      <button type="button" className="btn btn-sm btn-ghost" onClick={manage} disabled={busy}>
+                        {busy ? 'Opening…' : 'Manage purchase & receipts'}
+                      </button>
+                    )}
+                    <button type="button" className="btn btn-sm btn-ghost" onClick={deactivate} disabled={busy}>
                       Deactivate on this browser
                     </button>
                   </div>
@@ -179,14 +246,15 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
                         value={key}
                         onChange={(e) => setKey(e.target.value)}
                         onKeyDown={(e) => {
-                          if (e.key === 'Enter') restore();
+                          if (e.key === 'Enter' && !busy) void restore();
                         }}
-                        placeholder="STACKLAB-PRO-1-…"
+                        placeholder="STACKLAB-PRO-1-… or txn_…"
                         autoComplete="off"
                         spellCheck={false}
+                        disabled={busy}
                       />
-                      <button type="button" className="btn btn-sm btn-ghost" onClick={restore}>
-                        Restore
+                      <button type="button" className="btn btn-sm btn-ghost" onClick={restore} disabled={busy}>
+                        {busy ? 'Checking…' : 'Restore'}
                       </button>
                     </div>
                   </div>
@@ -209,6 +277,14 @@ export function ProPanel({ pro, onActivated, onDeactivated }: ProPanelProps) {
                 ) : (
                   <p className="pro-ok" role="status">
                     {status.text}
+                    {status.href && status.linkText && (
+                      <>
+                        {' '}
+                        <a href={status.href} target="_blank" rel="noopener noreferrer">
+                          {status.linkText}
+                        </a>
+                      </>
+                    )}
                   </p>
                 ))}
             </div>

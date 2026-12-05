@@ -1,7 +1,10 @@
 /**
- * Pro licence — a tiny JSON record kept in localStorage only. No account, no
- * server-side check: the licence is the activation key, and the key is the
- * customer's proof of purchase (transaction id). See docs/zh/ROADMAP.md §5.
+ * Pro licence — a tiny JSON record kept in localStorage only. No account: the
+ * licence is the activation key, and the key is the customer's proof of purchase
+ * (transaction id). Activation keys restore Pro offline. When VITE_API_ENDPOINT
+ * is configured, a bare transaction id (txn_…) can instead be resolved against
+ * the first-party purchase-record API — see src/lib/api.ts and
+ * docs/zh/FULFILLMENT.md. See docs/zh/ROADMAP.md §5.
  */
 export const PRO_KEY = 'stacklab.pro.v1';
 export const KEY_PREFIX = 'STACKLAB-PRO-1-';
